@@ -1,0 +1,79 @@
+{
+  "accuracy": 0.77,
+  "roc_auc": 0.6532359999999999,
+  "candidate_logprob": -40.8041845494,
+  "candidate_perplexity": 48338.793533855736,
+  "accuracy_by_ngram": {
+    "1": 0.77,
+    "2": null,
+    "3": null
+  },
+  "perplexity_by_ngram": {
+    "1": 51972.806187851565,
+    "2": null,
+    "3": null
+  },
+  "error_counts": {
+    "other": 39,
+    "substitution": 10,
+    "insertion": 66
+  },
+  "n_samples": 500,
+  "runtime_seconds": 0.08772590901935473,
+  "runtime_ms_per_sample": 0.17545181803870946,
+  "memory_peak_mb": 2112.046875,
+  "memory_rss_mb": 1152.26171875,
+  "memory_scoring_mb": 0.00390625,
+  "gpu_memory_mb": null,
+  "n_train": 100000,
+  "n_test": 500,
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 457678.88317882863,
+        "perplexity_selected": 79138.12929675031
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 413027.70647568506,
+        "perplexity_selected": 87835.54998712217
+      },
+      {
+        "sentence_id": 343,
+        "domain": "ua_asr",
+        "reference": "вчені знайшли диявольську орхідею",
+        "selected": "вчені знайшли знайшли диявольську орхідею",
+        "error_type": "insertion",
+        "perplexity_reference": 359517.16050798516,
+        "perplexity_selected": 192768.33666611594
+      },
+      {
+        "sentence_id": 288,
+        "domain": "ua_asr",
+        "reference": "останки ексватажка ід аль-багдаді поховали в морі",
+        "selected": "останки ексватажка ід аль багдаді поховали в морі морі",
+        "error_type": "other",
+        "perplexity_reference": 178103.26691307902,
+        "perplexity_selected": 111453.86209225698
+      },
+      {
+        "sentence_id": 26,
+        "domain": "ua_asr",
+        "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+        "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+        "error_type": "other",
+        "perplexity_reference": 110767.64247596299,
+        "perplexity_selected": 47786.02312072972
+      }
+    ]
+  }
+}

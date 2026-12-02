@@ -1,0 +1,450 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: "uv run python src/speech_recognition_model/01_get_data.py --sql src/speech_recognition_model/queries/ubertext.sql
+      --out data/raw_ubertext.parquet --metadata data/corpus_metadata.json --max-sentences-per-domain
+      5000\n"
+    deps:
+    - path: src/speech_recognition_model/01_get_data.py
+      hash: md5
+      md5: 040f0fec11f4e1dab2564e9c00446c95
+      size: 5667
+      isexec: true
+    - path: src/speech_recognition_model/config.py
+      hash: md5
+      md5: 1d85f158d03365a541efa0892d53e37f
+      size: 758
+      isexec: true
+    - path: src/speech_recognition_model/queries/ubertext.sql
+      hash: md5
+      md5: 58c6506ed0b4cbc2c5a2f43430986427
+      size: 311
+      isexec: true
+    outs:
+    - path: data/corpus_metadata.json
+      hash: md5
+      md5: 97af8221415e39e198a974fc726020d5
+      size: 1176
+      isexec: true
+    - path: data/raw_ubertext.parquet
+      hash: md5
+      md5: faaef1a0ca091bf3a62f04d072712936
+      size: 3042673
+      isexec: true
+  engineer:
+    cmd: "uv run python src/speech_recognition_model/02_engineer.py --raw data/raw_ubertext.jsonl
+      --out data/sentences.jsonl --preprocessor models/speech_preprocessor.joblib
+      --test data/ua_asr_hypotheses_500.jsonl --test-out data/ua_asr_test.jsonl\n"
+    deps:
+    - path: data/abbreviations.json
+      hash: md5
+      md5: a968a0ada7561a79a4b79ca0b1d1eaf9
+      size: 64359
+      isexec: true
+    - path: data/raw_ubertext.jsonl
+      hash: md5
+      md5: efd900134eb785836c6a63c77fac064e
+      size: 42726282
+      isexec: true
+    - path: data/ua_asr_hypotheses_500.jsonl
+      hash: md5
+      md5: ba44704cb9cbda3c1cea9f1792a882a2
+      size: 581518
+      isexec: true
+    - path: src/speech_recognition_model/02_engineer.py
+      hash: md5
+      md5: ea60ce6a837e1fc36f8fc2020d3bf6a4
+      size: 4643
+      isexec: true
+    - path: src/speech_recognition_model/config.py
+      hash: md5
+      md5: 62cab6d8085a03cefea7524793c95ce7
+      size: 2078
+      isexec: true
+    - path: src/speech_recognition_model/data_contract.yaml
+      hash: md5
+      md5: cacb3d5d7a75c5ae62a109e5e745b21b
+      size: 1047
+      isexec: true
+    - path: src/speech_recognition_model/transformations.py
+      hash: md5
+      md5: fd86dd7c08a73ac7a88615e2b02b4410
+      size: 17659
+      isexec: true
+    - path: src/speech_recognition_model/utils.py
+      hash: md5
+      md5: e865868dcf555019d6059f169b913ef9
+      size: 2617
+      isexec: true
+    outs:
+    - path: data/sentences.jsonl
+      hash: md5
+      md5: bfe7fae380d20c608fc67ab0375db8fd
+      size: 221537203
+      isexec: true
+    - path: data/ua_asr_test.jsonl
+      hash: md5
+      md5: 1eebaa660d1ae61fe4e2c1f9ec1cc676
+      size: 669909
+      isexec: true
+    - path: models/speech_preprocessor.joblib
+      hash: md5
+      md5: 7cb1e7c7cc424654554d2a314c4d6bea
+      size: 4237
+      isexec: true
+  split:
+    cmd: "uv run python src/speech_recognition_model/03_split.py --data data/sentences.parquet
+      --raw data/raw_ubertext.parquet --out data/split.json --raw-train data/raw_train.parquet
+      --raw-test data/raw_test.parquet --sentences-train data/sentences_train.parquet
+      --sentences-test data/sentences_test.parquet --sentences-train-corpus data/sentences_train_corpus.parquet
+      --test-size 0.2 --corpus-fraction 0.25\n"
+    deps:
+    - path: data/raw_ubertext.parquet
+      hash: md5
+      md5: faaef1a0ca091bf3a62f04d072712936
+      size: 3042673
+      isexec: true
+    - path: data/sentences.parquet
+      hash: md5
+      md5: 312bb4eedca6b85fa4099228228911fd
+      size: 13860572
+      isexec: true
+    - path: src/speech_recognition_model/03_split.py
+      hash: md5
+      md5: f38e7430f9af17fb537d40ba2eb42d6d
+      size: 6717
+      isexec: true
+    - path: src/speech_recognition_model/config.py
+      hash: md5
+      md5: 1d85f158d03365a541efa0892d53e37f
+      size: 758
+      isexec: true
+    - path: src/speech_recognition_model/model_contract.py
+      hash: md5
+      md5: 8c021d77c0c30934a203e346b367e171
+      size: 4925
+      isexec: true
+    - path: src/speech_recognition_model/model_contract.yaml
+      hash: md5
+      md5: 09f3425fb224350c0b839ad0ce89796b
+      size: 1017
+      isexec: true
+    outs:
+    - path: data/raw_test.parquet
+      hash: md5
+      md5: 0bab9181518ccb586c1f829b89dd04d8
+      size: 527766
+      isexec: true
+    - path: data/raw_train.parquet
+      hash: md5
+      md5: 825d6f677a0fe2f61b462968a27dc151
+      size: 2071216
+      isexec: true
+    - path: data/sentences_test.parquet
+      hash: md5
+      md5: 74d3d725cfda6a0f548bb886f143fda1
+      size: 2821914
+      isexec: true
+    - path: data/sentences_train.parquet
+      hash: md5
+      md5: 5e41adef5a022e03d198f4cf88236457
+      size: 11089213
+      isexec: true
+    - path: data/sentences_train_corpus.parquet
+      hash: md5
+      md5: 6e62164b1daa8f82476580e972b047a0
+      size: 2846593
+      isexec: true
+    - path: data/split.json
+      hash: md5
+      md5: b8e4c1978df840e41515257e743e33da
+      size: 180794
+      isexec: true
+  train:
+    cmd: "uv run --extra train --env-file .env python src/speech_recognition_model/04_train.py
+      --data data/sentences.jsonl --corpus-metadata data/corpus_metadata.json --model
+      models/speech_kenlm.joblib --kenlm-dir models/kenlm --preprocessor models/speech_preprocessor.joblib
+      --params reports/best_params.json --training-card reports/training_card.json\n"
+    deps:
+    - path: data/corpus_metadata.json
+      hash: md5
+      md5: 39e7d1c99727ef94374976bfe08182a0
+      size: 1747
+      isexec: true
+    - path: data/sentences.jsonl
+      hash: md5
+      md5: bfe7fae380d20c608fc67ab0375db8fd
+      size: 221537203
+      isexec: true
+    - path: models/speech_preprocessor.joblib
+      hash: md5
+      md5: 7cb1e7c7cc424654554d2a314c4d6bea
+      size: 4237
+      isexec: true
+    - path: reports/best_params.json
+      hash: md5
+      md5: f3cd9c73258c3f0624cfd19dfd4d9102
+      size: 4416
+      isexec: true
+    - path: src/speech_recognition_model/04_train.py
+      hash: md5
+      md5: e0003c79f7ff341595772284af994bdf
+      size: 8929
+      isexec: true
+    - path: src/speech_recognition_model/config.py
+      hash: md5
+      md5: 62cab6d8085a03cefea7524793c95ce7
+      size: 2078
+      isexec: true
+    - path: src/speech_recognition_model/metrics.py
+      hash: md5
+      md5: a0006d0088aec52783916507a9fff67b
+      size: 14608
+      isexec: true
+    - path: src/speech_recognition_model/model.py
+      hash: md5
+      md5: aa68107c1707620f6df847dbb4e163fb
+      size: 20708
+      isexec: true
+    outs:
+    - path: models/kenlm
+      hash: md5
+      md5: e582d1f887e631b9070dc94838eb73f8.dir
+      size: 22049125
+      nfiles: 1
+    - path: models/speech_kenlm.joblib
+      hash: md5
+      md5: 1e4d2e8d216941b075548c79370ca4c0
+      size: 5005
+      isexec: true
+    - path: reports/training_card.json
+      hash: md5
+      md5: eef8bc89ea9fd215c311d42a3265c057
+      size: 5009
+      isexec: true
+  eval:
+    cmd: "uv run --extra train python src/speech_recognition_model/05_eval.py --test
+      data/ua_asr_hypotheses_500.jsonl --model models/speech_kenlm.joblib --tuning
+      reports/best_params.json --test-metrics reports/evaluation_test.json --errors-test
+      reports/typical_errors_test.json --samples-test reports/samples_test.jsonl --plots
+      reports/plots\n"
+    deps:
+    - path: data/abbreviations.json
+      hash: md5
+      md5: a968a0ada7561a79a4b79ca0b1d1eaf9
+      size: 64359
+      isexec: true
+    - path: data/ua_asr_hypotheses_500.jsonl
+      hash: md5
+      md5: ba44704cb9cbda3c1cea9f1792a882a2
+      size: 581518
+      isexec: true
+    - path: models/kenlm
+      hash: md5
+      md5: e582d1f887e631b9070dc94838eb73f8.dir
+      size: 22049125
+      nfiles: 1
+    - path: models/speech_kenlm.joblib
+      hash: md5
+      md5: 1e4d2e8d216941b075548c79370ca4c0
+      size: 5005
+      isexec: true
+    - path: reports/best_params.json
+      hash: md5
+      md5: f3cd9c73258c3f0624cfd19dfd4d9102
+      size: 4416
+      isexec: true
+    - path: src/speech_recognition_model/04_train.py
+      hash: md5
+      md5: e0003c79f7ff341595772284af994bdf
+      size: 8929
+      isexec: true
+    - path: src/speech_recognition_model/05_eval.py
+      hash: md5
+      md5: c4401e85e2be955a1ba6d1485f210b16
+      size: 5811
+      isexec: true
+    - path: src/speech_recognition_model/metrics.py
+      hash: md5
+      md5: a0006d0088aec52783916507a9fff67b
+      size: 14608
+      isexec: true
+    - path: src/speech_recognition_model/model.py
+      hash: md5
+      md5: aa68107c1707620f6df847dbb4e163fb
+      size: 20708
+      isexec: true
+    - path: src/speech_recognition_model/plots.py
+      hash: md5
+      md5: 08ead21c3609af91fcc428911506d24a
+      size: 16047
+      isexec: true
+    - path: src/speech_recognition_model/transformations.py
+      hash: md5
+      md5: fd86dd7c08a73ac7a88615e2b02b4410
+      size: 17659
+      isexec: true
+    - path: src/speech_recognition_model/utils.py
+      hash: md5
+      md5: e865868dcf555019d6059f169b913ef9
+      size: 2617
+      isexec: true
+    outs:
+    - path: reports/evaluation_test.json
+      hash: md5
+      md5: 8aa3937d1638a0717c0bb750d77b2bcc
+      size: 2858
+      isexec: true
+    - path: reports/plots/accuracy_by_ngram_test.png
+      hash: md5
+      md5: 644011058987f938900a0f031cf50e2d
+      size: 130892
+      isexec: true
+    - path: reports/plots/accuracy_vs_dataset_size_test.png
+      hash: md5
+      md5: d58c74cf72deaf7ad4354b46bbe258c5
+      size: 220412
+      isexec: true
+    - path: reports/plots/error_categories_test.png
+      hash: md5
+      md5: f123138cc54fa511a582f92241653807
+      size: 151147
+      isexec: true
+    - path: reports/plots/perplexity_by_ngram_test.png
+      hash: md5
+      md5: f8ba94abfbfbd02b7918b4a24adedcbb
+      size: 140525
+      isexec: true
+    - path: reports/plots/perplexity_distributions_test.png
+      hash: md5
+      md5: a7a51fd5408cd7f3aff3568ebdef88dd
+      size: 159069
+      isexec: true
+    - path: reports/samples_test.jsonl
+      hash: md5
+      md5: e1833794760f80f046112964c6a4b543
+      size: 429421
+      isexec: true
+    - path: reports/typical_errors_test.json
+      hash: md5
+      md5: a9975eeaebebfe5f4399da5eb16b224f
+      size: 5049
+      isexec: true
+  get_train_corpus:
+    cmd: "uv run python src/speech_recognition_model/01_get_data.py --out data/raw_ubertext.jsonl
+      --metadata data/corpus_metadata.json --fraction 0.001\n"
+    deps:
+    - path: src/speech_recognition_model/01_get_data.py
+      hash: md5
+      md5: b331cc9a8cffbf650feb048a191ba9f4
+      size: 8173
+      isexec: true
+    - path: src/speech_recognition_model/config.py
+      hash: md5
+      md5: 62cab6d8085a03cefea7524793c95ce7
+      size: 2078
+      isexec: true
+    outs:
+    - path: data/corpus_metadata.json
+      hash: md5
+      md5: 39e7d1c99727ef94374976bfe08182a0
+      size: 1747
+      isexec: true
+    - path: data/raw_ubertext.jsonl
+      hash: md5
+      md5: efd900134eb785836c6a63c77fac064e
+      size: 42726282
+      isexec: true
+  tune:
+    cmd: "uv run --extra train --env-file .env python src/speech_recognition_model/03_tune.py
+      --data data/sentences.jsonl --test-table data/ua_asr_test.jsonl --out reports/best_params.json
+      --storage reports/speech_kenlm.db --experiments reports/experiments --history
+      reports/plots/optimization_history.html --importances reports/plots/param_importances.html
+      --parallel reports/plots/parallel_coordinate.html --slice reports/plots/parameter_slice.html\n"
+    deps:
+    - path: data/sentences.jsonl
+      hash: md5
+      md5: bfe7fae380d20c608fc67ab0375db8fd
+      size: 221537203
+      isexec: true
+    - path: data/ua_asr_test.jsonl
+      hash: md5
+      md5: 1eebaa660d1ae61fe4e2c1f9ec1cc676
+      size: 669909
+      isexec: true
+    - path: src/speech_recognition_model/03_tune.py
+      hash: md5
+      md5: af8ef6b8090bf0c60b6ea5f5e3bc01b6
+      size: 11099
+      isexec: true
+    - path: src/speech_recognition_model/04_train.py
+      hash: md5
+      md5: e0003c79f7ff341595772284af994bdf
+      size: 8929
+      isexec: true
+    - path: src/speech_recognition_model/05_eval.py
+      hash: md5
+      md5: c4401e85e2be955a1ba6d1485f210b16
+      size: 5811
+      isexec: true
+    - path: src/speech_recognition_model/config.py
+      hash: md5
+      md5: 62cab6d8085a03cefea7524793c95ce7
+      size: 2078
+      isexec: true
+    - path: src/speech_recognition_model/metrics.py
+      hash: md5
+      md5: a0006d0088aec52783916507a9fff67b
+      size: 14608
+      isexec: true
+    - path: src/speech_recognition_model/model.py
+      hash: md5
+      md5: aa68107c1707620f6df847dbb4e163fb
+      size: 20708
+      isexec: true
+    - path: src/speech_recognition_model/plots.py
+      hash: md5
+      md5: 08ead21c3609af91fcc428911506d24a
+      size: 16047
+      isexec: true
+    - path: src/speech_recognition_model/utils.py
+      hash: md5
+      md5: e865868dcf555019d6059f169b913ef9
+      size: 2617
+      isexec: true
+    outs:
+    - path: reports/best_params.json
+      hash: md5
+      md5: f3cd9c73258c3f0624cfd19dfd4d9102
+      size: 4416
+      isexec: true
+    - path: reports/experiments
+      hash: md5
+      md5: 5cba4854739daabfe177e7568aa1e39e.dir
+      size: 18505819
+      nfiles: 135
+    - path: reports/plots/optimization_history.html
+      hash: md5
+      md5: dbd88c73f57a1aa51babea57afbac1a4
+      size: 4823816
+      isexec: true
+    - path: reports/plots/parallel_coordinate.html
+      hash: md5
+      md5: 884b5601e726b08462471930e6181263
+      size: 4831722
+      isexec: true
+    - path: reports/plots/param_importances.html
+      hash: md5
+      md5: 4cc0a3fec4380c4694579967d5d0e578
+      size: 4823744
+      isexec: true
+    - path: reports/plots/parameter_slice.html
+      hash: md5
+      md5: f82e22a4a520740375e7eaa4d4ba1f1d
+      size: 4825091
+      isexec: true
+    - path: reports/speech_kenlm.db
+      hash: md5
+      md5: 978ba96f6453f0bcd5278ae17f442ba6
+      size: 114688
+      isexec: true

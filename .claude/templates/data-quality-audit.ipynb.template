@@ -1,0 +1,1051 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "3fcfedf3",
+   "metadata": {},
+   "source": [
+    "# Data-quality audit \u2014 __DATASET__\n",
+    "\n",
+    "Replace every `__TOKEN__` before execution. `__DATASET__` is the human name, not the file name. Figures must not name the file.\n",
+    "\n",
+    "One row is one recorded event. The audit asks whether the table can support a later claim: the keys are present, the clock matches the documentation, amounts add, and a time-ordered feature does not see the future.\n",
+    "\n",
+    "The contract is `notebooks/pandera-contract.yaml`. Pandera validates the table before any later check. Evidence is the knowledge base first. If none was supplied, the evidence is the table plus the opensource explanation that was found. A third-party notebook does not override that documentation.\n",
+    "\n",
+    "Roles: entity `__ENTITY__`, event time `__EVENT__`, subject `__SUBJECT__`, measure `__MEASURE__` (`__UNITS_MEASURE__`), value `__VALUE__` (`__UNITS_VALUE__`), code `__CODE__`, label `__LABEL__`, descriptor `__DESCRIPTOR__`. A role written `None` is absent.\n",
+    "\n",
+    "| Plot | Purpose |\n",
+    "| --- | --- |\n",
+    "| (A) Missing values by column | Which columns are incomplete. |\n",
+    "| (B) Missingness heatmap | Whether nulls bunch together. |\n",
+    "| (C) Exact duplicates count | Whether duplicate rows exist. |\n",
+    "| (D) Composite-duplicate keys | How many entity-time keys repeat. |\n",
+    "| (E) Date coverage | The observed span and empty periods. |\n",
+    "| (F) Unique counts by feature | Breadth of entity, subject, and label. |\n",
+    "| (G) Value distribution | Skew and extreme unit amounts. |\n",
+    "| (H) Measure distribution | Typical size; zeros or negatives. |\n",
+    "| (I) Entity amount distribution | How uneven amounts are across entities. |\n",
+    "| (J) Entity activity distribution | Heavy versus occasional entities. |\n",
+    "| (K) Value vs measure scatter | Extreme value and measure pairs. |\n",
+    "| (L) Value and measure by label | Label-specific level and size. |\n",
+    "| (M) Top labels by measure | Major segments by the measure. |\n",
+    "| (N) Top labels by amount | High-amount labels. |\n",
+    "| (O) Pareto of entities by amount | Whether amount is concentrated. |\n",
+    "| (P) Activity vs amount | Whether activity and amount move together. |\n",
+    "| (Q) Series over event time | Trend, seasonality, and gaps. |\n",
+    "| (R) Coarser series | Periodicity without the fine grain. |\n",
+    "| (S) Season by period | Whether the seasonal shape repeats. |\n",
+    "| (T) Calendar heatmap | Pattern inside the cycle, and holes. |\n",
+    "| (U) STL decomposition | Seasonality separated from residuals. |\n",
+    "| (V) ACF/PACF | Which lags carry dependence. |\n",
+    "| (W) Measure vs lag-1 measure | Whether successive values stay on a line. |\n",
+    "| (X) Measure by season | Size of the seasonal effect. |\n",
+    "| (Y) Anomaly scores histogram | Which times are unusual relative to recent history. |\n",
+    "| (Z) Value vs measure anomalies | Whether odd pairs score as anomalies. |\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "63b569d2",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "%matplotlib inline\n",
+    "from __future__ import annotations\n",
+    "\n",
+    "import textwrap\n",
+    "from pathlib import Path\n",
+    "\n",
+    "import matplotlib.pyplot as plt\n",
+    "import numpy as np\n",
+    "import pandas as pd\n",
+    "import pandera.pandas as pa\n",
+    "from IPython.display import Latex, display\n",
+    "from matplotlib.ticker import FuncFormatter\n",
+    "from scipy import stats\n",
+    "from sklearn.ensemble import IsolationForest\n",
+    "from statsmodels.graphics.tsaplots import plot_acf, plot_pacf\n",
+    "from statsmodels.tsa.seasonal import STL\n",
+    "\n",
+    "ROOT = Path.cwd()\n",
+    "if not (ROOT / \"pyproject.toml\").is_file() and (ROOT.parent / \"pyproject.toml\").is_file():\n",
+    "    ROOT = ROOT.parent\n",
+    "SCHEMA_PATH = ROOT / \"notebooks\" / \"pandera-contract.yaml\"\n",
+    "DATA_PATH = ROOT / \"__DATA_PATH__\"\n",
+    "REVIEW_DIR = ROOT / \".cache\" / \"figure-review\"\n",
+    "REVIEW_DIR.mkdir(parents=True, exist_ok=True)\n",
+    "FIGURE_NO = 0\n",
+    "audit: dict[str, tuple[int, str]] = {}\n",
+    "INK, ACCENT, MARK, REF = \"#0072B2\", \"#E69F00\", \"#D55E00\", \"#666666\"\n",
+    "\n",
+    "plt.rcParams.update({\n",
+    "    \"font.family\": \"sans-serif\",\n",
+    "    \"font.sans-serif\": [\"Liberation Sans\", \"DejaVu Sans\"],\n",
+    "    \"font.size\": 7,\n",
+    "    \"axes.labelsize\": 7,\n",
+    "    \"axes.titlesize\": 8,\n",
+    "    \"axes.grid\": False,\n",
+    "    \"figure.facecolor\": \"white\",\n",
+    "    \"axes.facecolor\": \"white\",\n",
+    "    \"savefig.facecolor\": \"white\",\n",
+    "    \"figure.dpi\": 110,\n",
+    "})\n",
+    "\n",
+    "\n",
+    "def commas(axis):\n",
+    "    axis.set_major_formatter(FuncFormatter(lambda value, _pos: f\"{value:,.0f}\"))\n",
+    "\n",
+    "\n",
+    "def publish(fig, letter, title, caption, *, left=0.22, right=0.98, top=0.88, spines=True):\n",
+    "    \"\"\"One PNG at 300 dpi. Numbered title, units, caption, white background, no grid.\"\"\"\n",
+    "    global FIGURE_NO\n",
+    "    FIGURE_NO += 1\n",
+    "    fig.suptitle(f\"Figure {FIGURE_NO}. {title}\", fontsize=8, x=0.01, ha=\"left\")\n",
+    "    wrapped = textwrap.wrap(f\"Figure {FIGURE_NO}. Plot ({letter}). {caption}\", width=112)\n",
+    "    height = float(fig.get_size_inches()[1])\n",
+    "    bottom = min(max((len(wrapped) * 11 / 72) / height + 0.04, 0.22), 0.52)\n",
+    "    fig.text(0.01, 0.012, \"\\n\".join(wrapped), fontsize=6, ha=\"left\", va=\"bottom\")\n",
+    "    fig.subplots_adjust(left=left, right=right, top=top, bottom=bottom)\n",
+    "    for ax in fig.axes:\n",
+    "        ax.grid(False)\n",
+    "        ax.tick_params(axis=\"both\", direction=\"out\", length=3, width=0.6)\n",
+    "        if spines and ax.get_label() != \"<colorbar>\":\n",
+    "            ax.spines[\"top\"].set_visible(False)\n",
+    "            ax.spines[\"right\"].set_visible(False)\n",
+    "    stem = REVIEW_DIR / f\"figure_{FIGURE_NO:02d}_{letter}\"\n",
+    "    fig.savefig(stem.with_suffix(\".png\"), dpi=300)\n",
+    "    plt.show()\n",
+    "    plt.close(fig)\n",
+    "\n",
+    "\n",
+    "def figure_a(frame, columns, non_nullable):\n",
+    "    \"\"\"(A) Which columns are incomplete. Mark columns the contract rejects when null.\"\"\"\n",
+    "    raise NotImplementedError(\"plot A\")\n",
+    "\n",
+    "def figure_b(frame, columns):\n",
+    "    \"\"\"(B) Whether nulls bunch together. Do not impute.\"\"\"\n",
+    "    raise NotImplementedError(\"plot B\")\n",
+    "\n",
+    "def figure_c(frame, columns):\n",
+    "    \"\"\"(C) Whether exact duplicate rows exist, next to the row count. State the contract rule.\"\"\"\n",
+    "    raise NotImplementedError(\"plot C\")\n",
+    "\n",
+    "def figure_d(frame, entity, event, subject):\n",
+    "    \"\"\"(D) How many entity-time and entity-time-subject keys repeat. A repeat may be the real grain.\"\"\"\n",
+    "    raise NotImplementedError(\"plot D\")\n",
+    "\n",
+    "def figure_e(frame, event):\n",
+    "    \"\"\"(E) The observed span and any period with no rows. A gap is not a zero.\"\"\"\n",
+    "    raise NotImplementedError(\"plot E\")\n",
+    "\n",
+    "def figure_f(frame, entity, subject, label):\n",
+    "    \"\"\"(F) Breadth of entity, subject, and label. Nulls are omitted, not coded as a category.\"\"\"\n",
+    "    raise NotImplementedError(\"plot F\")\n",
+    "\n",
+    "def figure_g(frame, value):\n",
+    "    \"\"\"(G) Skew and extreme values of the unit amount. Mark the median and the 99th percentile.\"\"\"\n",
+    "    raise NotImplementedError(\"plot G\")\n",
+    "\n",
+    "def figure_h(frame, measure):\n",
+    "    \"\"\"(H) Typical measure. Zeros or negatives show up here. Mark the mode.\"\"\"\n",
+    "    raise NotImplementedError(\"plot H\")\n",
+    "\n",
+    "def figure_i(frame, entity, value, measure):\n",
+    "    \"\"\"(I) How uneven amount per entity is. Amount is value times measure, on a log1p scale.\"\"\"\n",
+    "    raise NotImplementedError(\"plot I\")\n",
+    "\n",
+    "def figure_j(frame, entity):\n",
+    "    \"\"\"(J) Heavy versus occasional entities. Mark the mean and the median.\"\"\"\n",
+    "    raise NotImplementedError(\"plot J\")\n",
+    "\n",
+    "def figure_k(frame, value, measure, label):\n",
+    "    \"\"\"(K) Extreme value and measure combinations. Disclose any sample.\"\"\"\n",
+    "    raise NotImplementedError(\"plot K\")\n",
+    "\n",
+    "def figure_l(frame, label, value, measure):\n",
+    "    \"\"\"(L) Label-specific level and size. Show the median and points beyond the whiskers.\"\"\"\n",
+    "    raise NotImplementedError(\"plot L\")\n",
+    "\n",
+    "def figure_m(frame, label, measure, exclude):\n",
+    "    \"\"\"(M) Largest labels by measure. Exclude labels the documentation says are not comparable.\"\"\"\n",
+    "    raise NotImplementedError(\"plot M\")\n",
+    "\n",
+    "def figure_n(frame, label, value, measure, exclude):\n",
+    "    \"\"\"(N) Largest labels by amount. Same exclusion as the measure ranking.\"\"\"\n",
+    "    raise NotImplementedError(\"plot N\")\n",
+    "\n",
+    "def figure_o(frame, entity, value, measure):\n",
+    "    \"\"\"(O) Whether amount is concentrated. Mark the share held by the first 20 percent of entities.\"\"\"\n",
+    "    raise NotImplementedError(\"plot O\")\n",
+    "\n",
+    "def figure_p(frame, entity, value, measure):\n",
+    "    \"\"\"(P) Whether activity and amount move together. The fit describes the scatter. It is not a cause.\"\"\"\n",
+    "    raise NotImplementedError(\"plot P\")\n",
+    "\n",
+    "def figure_q(frame, event, measure, shade, rolling):\n",
+    "    \"\"\"(Q) Total measure over event time. Leave missing times blank. Shade weekends only on a civil day.\"\"\"\n",
+    "    raise NotImplementedError(\"plot Q\")\n",
+    "\n",
+    "def figure_r(frame, event, measure):\n",
+    "    \"\"\"(R) The coarser series. Mark the declared seasonal periods. Do not fill a gap with zero.\"\"\"\n",
+    "    raise NotImplementedError(\"plot R\")\n",
+    "\n",
+    "def figure_s(frame, event, measure):\n",
+    "    \"\"\"(S) Whether the seasonal shape repeats. One line per cycle. A missing season position is a break.\"\"\"\n",
+    "    raise NotImplementedError(\"plot S\")\n",
+    "\n",
+    "def figure_t(frame, event, measure):\n",
+    "    \"\"\"(T) Pattern inside the cycle. A blank cell was not observed.\"\"\"\n",
+    "    raise NotImplementedError(\"plot T\")\n",
+    "\n",
+    "def figure_u(frame, event, measure, season_period):\n",
+    "    \"\"\"(U) Seasonality separated from the residual. Say that gaps were interpolated for this display only.\"\"\"\n",
+    "    raise NotImplementedError(\"plot U\")\n",
+    "\n",
+    "def figure_v(frame, event, measure, season_period):\n",
+    "    \"\"\"(V) Which lags carry dependence, on the same display series as (U).\"\"\"\n",
+    "    raise NotImplementedError(\"plot V\")\n",
+    "\n",
+    "def figure_w(frame, event, measure):\n",
+    "    \"\"\"(W) Successive observed values against the previous one. Omit pairs that include a gap. Draw y = x.\"\"\"\n",
+    "    raise NotImplementedError(\"plot W\")\n",
+    "\n",
+    "def figure_x(frame, event, measure):\n",
+    "    \"\"\"(X) Size of the seasonal effect. Omit unobserved times.\"\"\"\n",
+    "    raise NotImplementedError(\"plot X\")\n",
+    "\n",
+    "def figure_y(frame, event, measure, rolling, random_seed):\n",
+    "    \"\"\"(Y) Which times are unusual relative to recent history. A high score is not, by itself, an error.\"\"\"\n",
+    "    raise NotImplementedError(\"plot Y\")\n",
+    "\n",
+    "def figure_z(frame, value, measure, random_seed):\n",
+    "    \"\"\"(Z) Whether odd value and measure pairs are the ones scored as anomalies. A high score is not a bad row.\"\"\"\n",
+    "    raise NotImplementedError(\"plot Z\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5cba3195",
+   "metadata": {},
+   "source": [
+    "## 1. Schema and types\n",
+    "\n",
+    "Expected columns are present and dtypes match `notebooks/pandera-contract.yaml`. Event time is parsed before any later check. Measure and value are numeric. A wrong schema invalidates every later step.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4a8b96a9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "frame = pd.read_parquet(DATA_PATH)\n",
+    "schema = pa.DataFrameSchema.from_yaml(SCHEMA_PATH.read_text())\n",
+    "orders = schema.validate(frame, lazy=True)\n",
+    "COLUMNS = list(orders.columns)\n",
+    "NON_NULLABLE = [name for name, column in schema.columns.items() if not column.nullable]\n",
+    "\n",
+    "ENTITY, EVENT, SUBJECT = \"__ENTITY__\", \"__EVENT__\", \"__SUBJECT__\"\n",
+    "MEASURE, VALUE = \"__MEASURE__\", \"__VALUE__\"\n",
+    "CODE, LABEL, DESCRIPTOR = \"__CODE__\", \"__LABEL__\", \"__DESCRIPTOR__\"\n",
+    "NONCOMPARABLE = set()\n",
+    "WINDOW_START = __WINDOW_START__\n",
+    "WINDOW_END = __WINDOW_END__\n",
+    "TRAIN_END = __TRAIN_END__\n",
+    "SEASON_PERIOD = __SEASON_PERIOD__\n",
+    "ROLLING = __ROLLING__\n",
+    "RANDOM_SEED = 7\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0aedd231",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Schema & types'], audit['Missing entity key'], audit['Missing event time']\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f40bd688",
+   "metadata": {},
+   "source": [
+    "## 2. Missingness\n",
+    "\n",
+    "Missingness is a rate per column and a pattern across rows. A nullable field the documentation expects to be empty is not an error only for being empty. Nulls are not imputed.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b127c267",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Missing subject key'], audit['Missing measure'], audit['Missing value']\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8e3f5cc0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_a(orders, columns=COLUMNS, non_nullable=NON_NULLABLE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8be84ccb",
+   "metadata": {},
+   "source": [
+    "> **(A)** Which columns are incomplete. Mark columns the contract rejects when null.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "33c296df",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_b(orders, columns=COLUMNS)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6c2cbe8a",
+   "metadata": {},
+   "source": [
+    "> **(B)** Whether nulls bunch together. Do not impute.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a4f214a7",
+   "metadata": {},
+   "source": [
+    "## 3. Identifiers\n",
+    "\n",
+    "The entity and the event time must be complete. A missing subject is counted and is dropped only for a subject-level decision.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "546656ee",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_f(orders, entity=ENTITY, subject=SUBJECT, label=LABEL)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "67af3a4c",
+   "metadata": {},
+   "source": [
+    "> **(F)** Breadth of entity, subject, and label. Nulls are omitted, not coded as a category.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4a5a9880",
+   "metadata": {},
+   "source": [
+    "## 4. Duplicates\n",
+    "\n",
+    "Exact copies inflate sums. A repeated entity and event time may be the real grain. A repeated entity, event time, and subject may be a second event. Compare measure and value before dropping anything.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "00c8d885",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Exact duplicate rows'], audit['Feature-subset duplicates'], audit['Target conflicts'], audit['Entity-time duplicates'], audit['Entity-time-subject duplicates']\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e086abe8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_c(orders, columns=COLUMNS)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5060549f",
+   "metadata": {},
+   "source": [
+    "> **(C)** Whether exact duplicate rows exist, next to the row count. State the contract rule.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fbeac96a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_d(orders, entity=ENTITY, event=EVENT, subject=SUBJECT)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2fc7824b",
+   "metadata": {},
+   "source": [
+    "> **(D)** How many entity-time and entity-time-subject keys repeat. A repeat may be the real grain.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "82d4cade",
+   "metadata": {},
+   "source": [
+    "## 5. Date integrity\n",
+    "\n",
+    "The declared window is `__WINDOW_START__` through `__WINDOW_END__`. Values outside it are counted and are not left inside a claim about that window. Sort before features. A time point with no rows is unobserved, not a stored zero.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "17f3c517",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Date range'], audit['Chronology'], audit['Calendar completeness'], audit['Distribution changes over time']\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1892dc02",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_e(orders, event=EVENT)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c53a9964",
+   "metadata": {},
+   "source": [
+    "> **(E)** The observed span and any period with no rows. A gap is not a zero.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d5bd139d",
+   "metadata": {},
+   "source": [
+    "## 6. Numeric validity of measure and value\n",
+    "\n",
+    "A negative measure stays out of totals. A negative value stays out of amount totals. A zero measure is inspected. A zero value is not dropped only for being zero. A value that does not parse as a number cannot enter an amount.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a92d9910",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Negative measure'], audit['Zero measure'], audit['Negative value'], audit['Zero value'], audit['Unit consistency']\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8719c9a5",
+   "metadata": {},
+   "source": [
+    "## 7. Distributions and outliers\n",
+    "\n",
+    "Amount is value times measure. A skewed amount is shown on a log1p scale. No row is dropped to make the picture cleaner.\n",
+    "\n",
+    "$$\n",
+    "\n",
+    "\\mathrm{amount} = \\mathrm{value} \\times \\mathrm{measure}.\n",
+    "\n",
+    "$$\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0b51df57",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_g(orders, value=VALUE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6dca0dab",
+   "metadata": {},
+   "source": [
+    "> **(G)** Skew and extreme values of the unit amount. Mark the median and the 99th percentile.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d824d7f6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_h(orders, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "028c3d5e",
+   "metadata": {},
+   "source": [
+    "> **(H)** Typical measure. Zeros or negatives show up here. Mark the mode.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2cca7b90",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_i(orders, entity=ENTITY, value=VALUE, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "83a69dc2",
+   "metadata": {},
+   "source": [
+    "> **(I)** How uneven amount per entity is. Amount is value times measure, on a log1p scale.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4f29fce1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_j(orders, entity=ENTITY)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b4b80b53",
+   "metadata": {},
+   "source": [
+    "> **(J)** Heavy versus occasional entities. Mark the mean and the median.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d735fc2e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_k(orders, value=VALUE, measure=MEASURE, label=LABEL)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f6f60c0a",
+   "metadata": {},
+   "source": [
+    "> **(K)** Extreme value and measure combinations. Disclose any sample.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0b7c06e2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_o(orders, entity=ENTITY, value=VALUE, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "59975c0a",
+   "metadata": {},
+   "source": [
+    "> **(O)** Whether amount is concentrated. Mark the share held by the first 20 percent of entities.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f6cc8731",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_p(orders, entity=ENTITY, value=VALUE, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8788b846",
+   "metadata": {},
+   "source": [
+    "> **(P)** Whether activity and amount move together. The fit describes the scatter. It is not a cause.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4ab8f00a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_z(orders, value=VALUE, measure=MEASURE, random_seed=RANDOM_SEED)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4e454586",
+   "metadata": {},
+   "source": [
+    "> **(Z)** Whether odd value and measure pairs are the ones scored as anomalies. A high score is not a bad row.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "71ada889",
+   "metadata": {},
+   "source": [
+    "## 8. Label and descriptor consistency\n",
+    "\n",
+    "Codes belong to the closed list in the contract. Labels that differ only by case, spacing, or a declared synonym are one group. One subject with more than one descriptor or label is a conflict. Do not invent a single label. Labels in `NONCOMPARABLE` stay out of mix comparisons.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "25ae84a6",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Code normalization'], audit['Label normalization'], audit['Descriptor consistency']\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "604676f0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_l(orders, label=LABEL, value=VALUE, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4e4663e2",
+   "metadata": {},
+   "source": [
+    "> **(L)** Label-specific level and size. Show the median and points beyond the whiskers.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3501f5a1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_m(orders, label=LABEL, measure=MEASURE, exclude=NONCOMPARABLE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "3779daf4",
+   "metadata": {},
+   "source": [
+    "> **(M)** Largest labels by measure. Exclude labels the documentation says are not comparable.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "83716fde",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_n(orders, label=LABEL, value=VALUE, measure=MEASURE, exclude=NONCOMPARABLE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "89535ea5",
+   "metadata": {},
+   "source": [
+    "> **(N)** Largest labels by amount. Same exclusion as the measure ranking.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2832e3ec",
+   "metadata": {},
+   "source": [
+    "## 9. Temporal aggregation\n",
+    "\n",
+    "The sum of the measure on the raw rows must equal the sum after grouping by event time. Missing times stay missing. The seasonal cycle is `__SEASON_PERIOD__`. STL and autocorrelation may interpolate gaps for that figure only, and the title must say so.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e73d2e01",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Aggregation consistency']\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0a3b7b3a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_q(orders, event=EVENT, measure=MEASURE, shade='weekend', rolling=ROLLING)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "20a78b79",
+   "metadata": {},
+   "source": [
+    "> **(Q)** Total measure over event time. Leave missing times blank. Shade weekends only on a civil day.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f901c9fe",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_r(orders, event=EVENT, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1e9b505e",
+   "metadata": {},
+   "source": [
+    "> **(R)** The coarser series. Mark the declared seasonal periods. Do not fill a gap with zero.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "06c5562c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_s(orders, event=EVENT, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "149c0d68",
+   "metadata": {},
+   "source": [
+    "> **(S)** Whether the seasonal shape repeats. One line per cycle. A missing season position is a break.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2a0292c5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_t(orders, event=EVENT, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "87e0bad9",
+   "metadata": {},
+   "source": [
+    "> **(T)** Pattern inside the cycle. A blank cell was not observed.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "dfb74048",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_u(orders, event=EVENT, measure=MEASURE, season_period=SEASON_PERIOD)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "dc512eeb",
+   "metadata": {},
+   "source": [
+    "> **(U)** Seasonality separated from the residual. Say that gaps were interpolated for this display only.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2e23fff1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_v(orders, event=EVENT, measure=MEASURE, season_period=SEASON_PERIOD)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fa3c7b33",
+   "metadata": {},
+   "source": [
+    "> **(V)** Which lags carry dependence, on the same display series as (U).\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a235d2f1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_x(orders, event=EVENT, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9e704857",
+   "metadata": {},
+   "source": [
+    "> **(X)** Size of the seasonal effect. Omit unobserved times.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0fb87404",
+   "metadata": {},
+   "source": [
+    "## 10. Time-ordered split and features\n",
+    "\n",
+    "Train ends at `__TRAIN_END__`. Test is strictly later. The lag uses past rows only.\n",
+    "\n",
+    "$$\n",
+    "\n",
+    "\\bar{q}_t = \\frac{1}{\\mathrm{ROLLING}}\\sum_{k=1}^{\\mathrm{ROLLING}} q_{t-k}.\n",
+    "\n",
+    "$$\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6a7dce6d",
+   "metadata": {
+    "tags": [
+     "remove_cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "raise NotImplementedError(\"Write audit['Duplicates across splits'], audit['Roll/lag leakage'], audit['Sampling caveat']\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cef2f4fe",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_w(orders, event=EVENT, measure=MEASURE)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a271437e",
+   "metadata": {},
+   "source": [
+    "> **(W)** Successive observed values against the previous one. Omit pairs that include a gap. Draw y = x.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "38b51599",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "figure_y(orders, event=EVENT, measure=MEASURE, rolling=ROLLING, random_seed=RANDOM_SEED)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "34f09464",
+   "metadata": {},
+   "source": [
+    "> **(Y)** Which times are unusual relative to recent history. A high score is not, by itself, an error.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f9b8c71f",
+   "metadata": {},
+   "source": [
+    "## Integrity summary\n",
+    "\n",
+    "One row per required check, in integrity-check order, as a table. Columns are `check`, `severity`, `status`, `detail`, and `n_fail`. Critical and `n_fail > 0` is `FAIL`. High or Medium and `n_fail > 0` is `WARN`. `n_fail == 0` is `PASS`, except Sampling caveat, which is `INFO`. This cell raises when a required check is missing or a Critical check is `FAIL`. Otherwise it prints `integrity checks passed`.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a6b2890f",
+   "metadata": {
+    "tags": [
+     "hide-input"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "order = [\n",
+    "    (\"Schema & types\", \"Critical\"),\n",
+    "    (\"Missing entity key\", \"Critical\"),\n",
+    "    (\"Missing event time\", \"Critical\"),\n",
+    "    (\"Date range\", \"High\"),\n",
+    "    (\"Chronology\", \"High\"),\n",
+    "    (\"Missing subject key\", \"High\"),\n",
+    "    (\"Missing measure\", \"High\"),\n",
+    "    (\"Missing value\", \"Medium\"),\n",
+    "    (\"Exact duplicate rows\", \"High\"),\n",
+    "    (\"Feature-subset duplicates\", \"High\"),\n",
+    "    (\"Target conflicts\", \"High\"),\n",
+    "    (\"Entity-time duplicates\", \"Medium\"),\n",
+    "    (\"Entity-time-subject duplicates\", \"High\"),\n",
+    "    (\"Negative measure\", \"Critical\"),\n",
+    "    (\"Zero measure\", \"High\"),\n",
+    "    (\"Negative value\", \"High\"),\n",
+    "    (\"Zero value\", \"Medium\"),\n",
+    "    (\"Unit consistency\", \"High\"),\n",
+    "    (\"Code normalization\", \"Medium\"),\n",
+    "    (\"Label normalization\", \"Medium\"),\n",
+    "    (\"Descriptor consistency\", \"Medium\"),\n",
+    "    (\"Aggregation consistency\", \"Critical\"),\n",
+    "    (\"Calendar completeness\", \"High\"),\n",
+    "    (\"Distribution changes over time\", \"Medium\"),\n",
+    "    (\"Duplicates across splits\", \"Critical\"),\n",
+    "    (\"Roll/lag leakage\", \"Critical\"),\n",
+    "    (\"Sampling caveat\", \"Informational\"),\n",
+    "]\n",
+    "rows = []\n",
+    "for name, severity in order:\n",
+    "    n_fail, detail = audit[name]\n",
+    "    if name == \"Sampling caveat\":\n",
+    "        status = \"INFO\"\n",
+    "    elif n_fail == 0:\n",
+    "        status = \"PASS\"\n",
+    "    elif severity == \"Critical\":\n",
+    "        status = \"FAIL\"\n",
+    "    else:\n",
+    "        status = \"WARN\"\n",
+    "    rows.append({\"check\": name, \"severity\": severity, \"status\": status, \"detail\": detail, \"n_fail\": int(n_fail)})\n",
+    "summary = pd.DataFrame(rows)\n",
+    "table = summary.to_latex(\n",
+    "    index=False,\n",
+    "    longtable=True,\n",
+    "    escape=True,\n",
+    "    column_format=(\n",
+    "        r\">{\\raggedright\\arraybackslash}p{3.2cm}\"\n",
+    "        r\">{\\raggedright\\arraybackslash}p{1.8cm}\"\n",
+    "        r\">{\\raggedright\\arraybackslash}p{1.5cm}\"\n",
+    "        r\">{\\raggedright\\arraybackslash}p{7.4cm}r\"\n",
+    "    ),\n",
+    ")\n",
+    "display(Latex(\"\\\\footnotesize\\n\" + table))\n",
+    "skipped = {}  # letter -> missing role, for a plot that was not drawn\n",
+    "letters = sorted(path.stem.rsplit(\"_\", 1)[-1] for path in REVIEW_DIR.glob(\"figure_*.png\"))\n",
+    "expected = [letter for letter in \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" if letter not in skipped]\n",
+    "if letters != expected:\n",
+    "    raise RuntimeError(f\"plot letters {letters} != {expected}; skipped {skipped}\")\n",
+    "missing = [name for name, _severity in order if name not in set(summary[\"check\"])]\n",
+    "failed = summary.loc[summary[\"status\"].eq(\"FAIL\"), \"check\"].tolist()\n",
+    "if missing or failed:\n",
+    "    raise RuntimeError(f\"missing checks: {missing or 'none'}; critical failures: {failed or 'none'}\")\n",
+    "print(\"integrity checks passed\")\n"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "pygments_lexer": "ipython3"
+  },
+  "title": "Data-quality audit"
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

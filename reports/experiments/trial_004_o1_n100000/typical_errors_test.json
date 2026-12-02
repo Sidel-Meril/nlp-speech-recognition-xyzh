@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 457678.88317882863,
+      "perplexity_selected": 79138.12929675031
+    },
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 413027.70647568506,
+      "perplexity_selected": 87835.54998712217
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 359517.16050798516,
+      "perplexity_selected": 192768.33666611594
+    },
+    {
+      "sentence_id": 288,
+      "domain": "ua_asr",
+      "reference": "останки ексватажка ід аль-багдаді поховали в морі",
+      "selected": "останки ексватажка ід аль багдаді поховали в морі морі",
+      "error_type": "other",
+      "perplexity_reference": 178103.26691307902,
+      "perplexity_selected": 111453.86209225698
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 110767.64247596299,
+      "perplexity_selected": 47786.02312072972
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 155055.9013790931,
+      "perplexity_selected": 93349.13542863038
+    },
+    {
+      "sentence_id": 25,
+      "domain": "ua_asr",
+      "reference": "вчені відтворили звучання відомої середньовічної мелодії",
+      "selected": "вчені відтворили звучання відомої відомої середньовічної мелодії",
+      "error_type": "insertion",
+      "perplexity_reference": 367107.01489309163,
+      "perplexity_selected": 323911.08756676025
+    },
+    {
+      "sentence_id": 32,
+      "domain": "ua_asr",
+      "reference": "проросійського лідера опозиції молдови звільнили з-під варти",
+      "selected": "проросійського лідера опозиції молдови звільнили з під варти",
+      "error_type": "other",
+      "perplexity_reference": 49415.747751564784,
+      "perplexity_selected": 13703.160279583273
+    },
+    {
+      "sentence_id": 133,
+      "domain": "ua_asr",
+      "reference": "перший пілотований політ copterpack відео",
+      "selected": "перший перший пілотований боліт copterpack відео",
+      "error_type": "other",
+      "perplexity_reference": 156594.68589127794,
+      "perplexity_selected": 122114.78054889411
+    },
+    {
+      "sentence_id": 264,
+      "domain": "ua_asr",
+      "reference": "в уельському місті конуї офіційно призначили нового блазня",
+      "selected": "в в уельському місті конуї офіційно призначили нового блазня",
+      "error_type": "insertion",
+      "perplexity_reference": 61011.42238490465,
+      "perplexity_selected": 28124.000695285125
+    },
+    {
+      "sentence_id": 187,
+      "domain": "ua_asr",
+      "reference": "льюїс хемілтон мерседес найкраща команда а феррарі більш голодна",
+      "selected": "льюїс хемілтон мерседес найкраща команда а феррари більш більш більш голодна",
+      "error_type": "other",
+      "perplexity_reference": 76709.43782948892,
+      "perplexity_selected": 47880.928504952244
+    },
+    {
+      "sentence_id": 438,
+      "domain": "ua_asr",
+      "reference": "жителі британського містечка постраждали через бетмена",
+      "selected": "жителі британського містечка постраждали через через бетмена",
+      "error_type": "insertion",
+      "perplexity_reference": 59506.51044920002,
+      "perplexity_selected": 33337.32124396601
+    }
+  ]
+}

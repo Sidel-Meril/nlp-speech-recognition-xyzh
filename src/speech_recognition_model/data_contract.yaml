@@ -1,0 +1,37 @@
+# Sentence contract for stage 02, run after segmentation, tokenization and lowercase.
+# Loaded with pandera.io.pandas_io.from_yaml and applied with schema.validate(..., lazy=True).
+# drop_invalid_rows drops rows that fail a data check (empty or out-of-range sentences,
+# unknown domain). A missing, extra or misordered column still raises SchemaErrors.
+# The text token range is set only here (str_matches on text); config.py reads
+# MIN_TOKENS / MAX_TOKENS from that pattern.
+schema_type: dataframe
+api: pandas
+version: "1.0"
+
+columns:
+  sentence_id:
+    dtype: int64
+    nullable: false
+    unique: true
+    greater_than_or_equal_to: 1
+
+  text:
+    dtype: str
+    nullable: false
+    # 2 to 60 space-separated tokens: one token, then {MIN_TOKENS - 1,MAX_TOKENS - 1} more.
+    str_matches: '^\S+(?: \S+){1,59}$'
+
+  domain:
+    dtype: str
+    nullable: false
+    isin:
+      - court
+      - fiction
+      - news
+      - social
+      - wikipedia
+
+coerce: true
+strict: true
+ordered: true
+drop_invalid_rows: true

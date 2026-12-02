@@ -1,0 +1,79 @@
+{
+  "accuracy": 0.842,
+  "roc_auc": 0.6554971428571429,
+  "candidate_logprob": -36.858897983551024,
+  "candidate_perplexity": 27516.048369604934,
+  "accuracy_by_ngram": {
+    "1": 0.762,
+    "2": 0.842,
+    "3": null
+  },
+  "perplexity_by_ngram": {
+    "1": 35972.32428720214,
+    "2": 29408.984983913128,
+    "3": null
+  },
+  "error_counts": {
+    "other": 26,
+    "insertion": 47,
+    "substitution": 6
+  },
+  "n_samples": 500,
+  "runtime_seconds": 0.1492315510113258,
+  "runtime_ms_per_sample": 0.2984631020226516,
+  "memory_peak_mb": 2112.046875,
+  "memory_rss_mb": 1146.0,
+  "memory_scoring_mb": 0.0078125,
+  "gpu_memory_mb": null,
+  "n_train": 50000,
+  "n_test": 500,
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 284195.1218689067,
+        "perplexity_selected": 70525.02957933277
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 240239.93793700615,
+        "perplexity_selected": 73570.87046089508
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 809675.2987532362,
+        "perplexity_selected": 703774.8226191488
+      },
+      {
+        "sentence_id": 412,
+        "domain": "ua_asr",
+        "reference": "vici gaming чемпіон epicenter major",
+        "selected": "vici gaming чемпіон чембіон epicenter major",
+        "error_type": "insertion",
+        "perplexity_reference": 922405.6432470023,
+        "perplexity_selected": 841488.5138939522
+      },
+      {
+        "sentence_id": 26,
+        "domain": "ua_asr",
+        "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+        "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+        "error_type": "other",
+        "perplexity_reference": 97966.24665940105,
+        "perplexity_selected": 48991.97366557954
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 284195.1218689067,
+      "perplexity_selected": 70525.02957933277
+    },
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 240239.93793700615,
+      "perplexity_selected": 73570.87046089508
+    },
+    {
+      "sentence_id": 1,
+      "domain": "ua_asr",
+      "reference": "вайлдер ортіс відео нокауту",
+      "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+      "error_type": "other",
+      "perplexity_reference": 809675.2987532362,
+      "perplexity_selected": 703774.8226191488
+    },
+    {
+      "sentence_id": 412,
+      "domain": "ua_asr",
+      "reference": "vici gaming чемпіон epicenter major",
+      "selected": "vici gaming чемпіон чембіон epicenter major",
+      "error_type": "insertion",
+      "perplexity_reference": 922405.6432470023,
+      "perplexity_selected": 841488.5138939522
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 97966.24665940105,
+      "perplexity_selected": 48991.97366557954
+    },
+    {
+      "sentence_id": 264,
+      "domain": "ua_asr",
+      "reference": "в уельському місті конуї офіційно призначили нового блазня",
+      "selected": "в в уельському місті конуї офіційно призначили нового блазня",
+      "error_type": "insertion",
+      "perplexity_reference": 54818.58752792801,
+      "perplexity_selected": 29241.097528428556
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 100924.51204197247,
+      "perplexity_selected": 78720.86756732891
+    },
+    {
+      "sentence_id": 379,
+      "domain": "ua_asr",
+      "reference": "lg презентувала унікальний прозорий телевізор що можна заховати у меблях",
+      "selected": "lg презентувала унікальний прозорий телевізор що можна можна заховати у меблях",
+      "error_type": "insertion",
+      "perplexity_reference": 69879.23542076001,
+      "perplexity_selected": 53310.17504375955
+    },
+    {
+      "sentence_id": 25,
+      "domain": "ua_asr",
+      "reference": "вчені відтворили звучання відомої середньовічної мелодії",
+      "selected": "вчені відтворили звучання відомої відомої середньовічної мелодії",
+      "error_type": "insertion",
+      "perplexity_reference": 208409.5387249756,
+      "perplexity_selected": 194388.06030007976
+    },
+    {
+      "sentence_id": 317,
+      "domain": "ua_asr",
+      "reference": "легендарний російський мандрівник загинув під колесами вантажівки",
+      "selected": "легендарний російський мандрівник загинув загинув під калесами вантажівки",
+      "error_type": "other",
+      "perplexity_reference": 78914.60673583946,
+      "perplexity_selected": 65443.13356343164
+    },
+    {
+      "sentence_id": 44,
+      "domain": "ua_asr",
+      "reference": "податки та прозорість кінець епохи офшорів",
+      "selected": "податки то прозорість кінець епохи офшорів",
+      "error_type": "substitution",
+      "perplexity_reference": 82653.29470351097,
+      "perplexity_selected": 70309.567620857
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 58284.16961819036,
+      "perplexity_selected": 46101.411036010744
+    }
+  ]
+}

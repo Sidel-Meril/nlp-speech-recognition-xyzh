@@ -1,0 +1,79 @@
+{
+  "accuracy": 0.81,
+  "roc_auc": 0.6255928571428572,
+  "candidate_logprob": -37.38099613189697,
+  "candidate_perplexity": 20031.29137906291,
+  "accuracy_by_ngram": {
+    "1": 0.764,
+    "2": 0.804,
+    "3": 0.81
+  },
+  "perplexity_by_ngram": {
+    "1": 23092.158756664485,
+    "2": 21086.884210192646,
+    "3": 21229.184311856618
+  },
+  "error_counts": {
+    "other": 36,
+    "substitution": 8,
+    "insertion": 51
+  },
+  "n_samples": 500,
+  "runtime_seconds": 0.22257877900847234,
+  "runtime_ms_per_sample": 0.4451575580169447,
+  "memory_peak_mb": 2112.046875,
+  "memory_rss_mb": 1121.3125,
+  "memory_scoring_mb": 0.01171875,
+  "gpu_memory_mb": null,
+  "n_train": 10000,
+  "n_test": 500,
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 116820.64415838169,
+        "perplexity_selected": 33219.80767585853
+      },
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 96095.00743980125,
+        "perplexity_selected": 36384.54100630311
+      },
+      {
+        "sentence_id": 318,
+        "domain": "ua_asr",
+        "reference": "джиро д'італія подвійний успіх берналя",
+        "selected": "тжиро д'італія подвійний подвійний успіх берналя",
+        "error_type": "other",
+        "perplexity_reference": 300032.4814752117,
+        "perplexity_selected": 262478.3273962995
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 220283.18060211322,
+        "perplexity_selected": 186879.07205063503
+      },
+      {
+        "sentence_id": 26,
+        "domain": "ua_asr",
+        "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+        "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+        "error_type": "other",
+        "perplexity_reference": 62345.42259547065,
+        "perplexity_selected": 31561.111497914062
+      }
+    ]
+  }
+}

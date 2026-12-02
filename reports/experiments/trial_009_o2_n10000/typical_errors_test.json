@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 117450.46386115706,
+      "perplexity_selected": 34257.540799180686
+    },
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 91110.71486879078,
+      "perplexity_selected": 35285.56876589384
+    },
+    {
+      "sentence_id": 1,
+      "domain": "ua_asr",
+      "reference": "вайлдер ортіс відео нокауту",
+      "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+      "error_type": "other",
+      "perplexity_reference": 253049.44827121476,
+      "perplexity_selected": 204979.31608664116
+    },
+    {
+      "sentence_id": 318,
+      "domain": "ua_asr",
+      "reference": "джиро д'італія подвійний успіх берналя",
+      "selected": "тжиро д'італія подвійний подвійний успіх берналя",
+      "error_type": "other",
+      "perplexity_reference": 302548.96359094983,
+      "perplexity_selected": 264311.4405596736
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 63855.2724283428,
+      "perplexity_selected": 32386.31722447021
+    },
+    {
+      "sentence_id": 438,
+      "domain": "ua_asr",
+      "reference": "жителі британського містечка постраждали через бетмена",
+      "selected": "жителі британського містечка постраждали через через бетмена",
+      "error_type": "insertion",
+      "perplexity_reference": 66363.25914893362,
+      "perplexity_selected": 37180.63987417119
+    },
+    {
+      "sentence_id": 412,
+      "domain": "ua_asr",
+      "reference": "vici gaming чемпіон epicenter major",
+      "selected": "vici gaming чемпіон чембіон epicenter major",
+      "error_type": "insertion",
+      "perplexity_reference": 266585.0558306582,
+      "perplexity_selected": 237857.0731523269
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 74893.89061491417,
+      "perplexity_selected": 56748.64021120104
+    },
+    {
+      "sentence_id": 345,
+      "domain": "ua_asr",
+      "reference": "захисник інтера коларов заразився коронавірусом",
+      "selected": "захисник інтера коларов коларов заразився коронавірусом",
+      "error_type": "insertion",
+      "perplexity_reference": 217755.91997919913,
+      "perplexity_selected": 200953.17110699925
+    },
+    {
+      "sentence_id": 82,
+      "domain": "ua_asr",
+      "reference": "конгрес сша евакуювали через повітряну тривогу",
+      "selected": "конгрес сша евакуювали через через бовітряну тривогу",
+      "error_type": "other",
+      "perplexity_reference": 39723.16517326184,
+      "perplexity_selected": 24342.662079571084
+    },
+    {
+      "sentence_id": 187,
+      "domain": "ua_asr",
+      "reference": "льюїс хемілтон мерседес найкраща команда а феррарі більш голодна",
+      "selected": "льюїс хемілтон мерседес найкраща команда а феррари більш більш більш голодна",
+      "error_type": "other",
+      "perplexity_reference": 44082.555638125974,
+      "perplexity_selected": 29953.916011862257
+    },
+    {
+      "sentence_id": 158,
+      "domain": "ua_asr",
+      "reference": "через страйк пілотів скандинавського авіаперевізника постраждало сто сімдесят тисяча пасажирів",
+      "selected": "через страйк пілотів скандинавського авіаперевізника постраждало сто сімдесят сто сімдесят тисяча пасажирів",
+      "error_type": "other",
+      "perplexity_reference": 21565.242630455876,
+      "perplexity_selected": 9201.075138207092
+    }
+  ]
+}

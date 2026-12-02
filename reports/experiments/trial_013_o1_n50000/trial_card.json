@@ -1,0 +1,93 @@
+{
+  "tuning": {
+    "trial": 13,
+    "experiment": "trial_013_o1_n50000",
+    "n_sentences_requested": 50000
+  },
+  "train_params": {
+    "ngram": 1,
+    "n_sentences": 50000
+  },
+  "n_tokens": 831295,
+  "n_test": 500,
+  "trainer": "kenlm",
+  "metrics": {
+    "test": {
+      "accuracy": 0.772,
+      "roc_auc": 0.6439737142857143,
+      "candidate_logprob": -40.56287505,
+      "candidate_perplexity": 40941.516872233646,
+      "accuracy_by_ngram": {
+        "1": 0.772,
+        "2": null,
+        "3": null
+      },
+      "perplexity_by_ngram": {
+        "1": 43987.483992339345,
+        "2": null,
+        "3": null
+      },
+      "error_counts": {
+        "other": 38,
+        "substitution": 10,
+        "insertion": 66
+      },
+      "n_samples": 500,
+      "runtime_seconds": 0.07315132700023241,
+      "runtime_ms_per_sample": 0.14630265400046483,
+      "memory_peak_mb": 2112.046875,
+      "memory_rss_mb": 1184.0078125,
+      "memory_scoring_mb": 0.140625,
+      "gpu_memory_mb": null
+    }
+  },
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 384232.60417984135,
+        "perplexity_selected": 81121.28098846953
+      },
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 313396.4336283337,
+        "perplexity_selected": 65496.33519420503
+      },
+      {
+        "sentence_id": 343,
+        "domain": "ua_asr",
+        "reference": "вчені знайшли диявольську орхідею",
+        "selected": "вчені знайшли знайшли диявольську орхідею",
+        "error_type": "insertion",
+        "perplexity_reference": 267097.85480404133,
+        "perplexity_selected": 156018.62280031116
+      },
+      {
+        "sentence_id": 60,
+        "domain": "ua_asr",
+        "reference": "рух інгулець відео голу козака",
+        "selected": "рух інгулець відео відео голу козака",
+        "error_type": "insertion",
+        "perplexity_reference": 164938.35543823632,
+        "perplexity_selected": 97855.91902024507
+      },
+      {
+        "sentence_id": 26,
+        "domain": "ua_asr",
+        "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+        "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+        "error_type": "other",
+        "perplexity_reference": 91011.53987497902,
+        "perplexity_selected": 40163.31538267338
+      }
+    ]
+  }
+}

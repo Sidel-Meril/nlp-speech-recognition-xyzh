@@ -1,0 +1,4 @@
+[core]
+    remote = demo
+['remote "demo"']
+    url = ../dvc-remote

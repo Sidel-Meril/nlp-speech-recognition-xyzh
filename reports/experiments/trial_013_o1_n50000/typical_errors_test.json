@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 384232.60417984135,
+      "perplexity_selected": 81121.28098846953
+    },
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 313396.4336283337,
+      "perplexity_selected": 65496.33519420503
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 267097.85480404133,
+      "perplexity_selected": 156018.62280031116
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 164938.35543823632,
+      "perplexity_selected": 97855.91902024507
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 91011.53987497902,
+      "perplexity_selected": 40163.31538267338
+    },
+    {
+      "sentence_id": 288,
+      "domain": "ua_asr",
+      "reference": "останки ексватажка ід аль-багдаді поховали в морі",
+      "selected": "останки ексватажка ід аль багдаді поховали в морі морі",
+      "error_type": "other",
+      "perplexity_reference": 139772.043366248,
+      "perplexity_selected": 98465.96063086404
+    },
+    {
+      "sentence_id": 25,
+      "domain": "ua_asr",
+      "reference": "вчені відтворили звучання відомої середньовічної мелодії",
+      "selected": "вчені відтворили звучання відомої відомої середньовічної мелодії",
+      "error_type": "insertion",
+      "perplexity_reference": 404303.8249200073,
+      "perplexity_selected": 364301.78567424364
+    },
+    {
+      "sentence_id": 32,
+      "domain": "ua_asr",
+      "reference": "проросійського лідера опозиції молдови звільнили з-під варти",
+      "selected": "проросійського лідера опозиції молдови звільнили з під варти",
+      "error_type": "other",
+      "perplexity_reference": 51163.96075523827,
+      "perplexity_selected": 13898.19817464457
+    },
+    {
+      "sentence_id": 187,
+      "domain": "ua_asr",
+      "reference": "льюїс хемілтон мерседес найкраща команда а феррарі більш голодна",
+      "selected": "льюїс хемілтон мерседес найкраща команда а феррари більш більш більш голодна",
+      "error_type": "other",
+      "perplexity_reference": 81550.99754661566,
+      "perplexity_selected": 48501.85055087035
+    },
+    {
+      "sentence_id": 133,
+      "domain": "ua_asr",
+      "reference": "перший пілотований політ copterpack відео",
+      "selected": "перший перший пілотований боліт copterpack відео",
+      "error_type": "other",
+      "perplexity_reference": 126856.25319442825,
+      "perplexity_selected": 99202.22963886117
+    },
+    {
+      "sentence_id": 438,
+      "domain": "ua_asr",
+      "reference": "жителі британського містечка постраждали через бетмена",
+      "selected": "жителі британського містечка постраждали через через бетмена",
+      "error_type": "insertion",
+      "perplexity_reference": 56970.06085057068,
+      "perplexity_selected": 31981.18961338206
+    },
+    {
+      "sentence_id": 312,
+      "domain": "ua_asr",
+      "reference": "ісламська держава прикривається дітьми щоб конвоювати заручників на страту",
+      "selected": "ісламська держава прикривається дітьми що б конвоювати заручників на страту",
+      "error_type": "other",
+      "perplexity_reference": 55230.31243348874,
+      "perplexity_selected": 30476.12877574645
+    }
+  ]
+}

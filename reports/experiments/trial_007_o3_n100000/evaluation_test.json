@@ -1,0 +1,79 @@
+{
+  "accuracy": 0.858,
+  "roc_auc": 0.6680905714285714,
+  "candidate_logprob": -36.01591205596924,
+  "candidate_perplexity": 28164.249691045447,
+  "accuracy_by_ngram": {
+    "1": 0.756,
+    "2": 0.854,
+    "3": 0.858
+  },
+  "perplexity_by_ngram": {
+    "1": 41280.53047998455,
+    "2": 30033.378766946662,
+    "3": 30614.754832480947
+  },
+  "error_counts": {
+    "other": 22,
+    "insertion": 43,
+    "substitution": 6
+  },
+  "n_samples": 500,
+  "runtime_seconds": 0.26214756499393843,
+  "runtime_ms_per_sample": 0.5242951299878769,
+  "memory_peak_mb": 2112.046875,
+  "memory_rss_mb": 1201.40625,
+  "memory_scoring_mb": 0.0,
+  "gpu_memory_mb": null,
+  "n_train": 100000,
+  "n_test": 500,
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 482918.28919201804,
+        "perplexity_selected": 84018.47047765278
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 270962.2184565223,
+        "perplexity_selected": 81893.69115845367
+      },
+      {
+        "sentence_id": 87,
+        "domain": "ua_asr",
+        "reference": "pokemon go здатна заподіяти шкоду гравцеві поліція нью-йорка",
+        "selected": "pokemon go здатна заподіяти шкоду гравцеві поліція нью йорка",
+        "error_type": "other",
+        "perplexity_reference": 258070.23593030885,
+        "perplexity_selected": 132213.94969477272
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 1165366.4657063817,
+        "perplexity_selected": 1080588.2799848667
+      },
+      {
+        "sentence_id": 204,
+        "domain": "ua_asr",
+        "reference": "валенсія націлилася на алькасера",
+        "selected": "валенсія валенсія націлилася на алькасера",
+        "error_type": "insertion",
+        "perplexity_reference": 269644.67915287823,
+        "perplexity_selected": 227586.87722104168
+      }
+    ]
+  }
+}

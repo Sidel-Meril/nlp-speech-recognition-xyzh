@@ -1,0 +1,93 @@
+{
+  "tuning": {
+    "trial": 5,
+    "experiment": "trial_005_o1_n1000",
+    "n_sentences_requested": 1000
+  },
+  "train_params": {
+    "ngram": 1,
+    "n_sentences": 1000
+  },
+  "n_tokens": 16382,
+  "n_test": 500,
+  "trainer": "kenlm",
+  "metrics": {
+    "test": {
+      "accuracy": 0.756,
+      "roc_auc": 0.6061382857142857,
+      "candidate_logprob": -36.1551535954,
+      "candidate_perplexity": 8077.9253023557885,
+      "accuracy_by_ngram": {
+        "1": 0.756,
+        "2": null,
+        "3": null
+      },
+      "perplexity_by_ngram": {
+        "1": 8495.699312536219,
+        "2": null,
+        "3": null
+      },
+      "error_counts": {
+        "other": 48,
+        "insertion": 59,
+        "substitution": 15
+      },
+      "n_samples": 500,
+      "runtime_seconds": 0.06994822798878886,
+      "runtime_ms_per_sample": 0.13989645597757772,
+      "memory_peak_mb": 2112.046875,
+      "memory_rss_mb": 1152.27734375,
+      "memory_scoring_mb": 0.0,
+      "gpu_memory_mb": null
+    }
+  },
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 38325.82612687258,
+        "perplexity_selected": 17866.65782277834
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 28968.424197906184,
+        "perplexity_selected": 9109.64808378112
+      },
+      {
+        "sentence_id": 32,
+        "domain": "ua_asr",
+        "reference": "проросійського лідера опозиції молдови звільнили з-під варти",
+        "selected": "проросійського лідера опозиції молдови звільнили з під ворти",
+        "error_type": "other",
+        "perplexity_reference": 19433.663182975768,
+        "perplexity_selected": 6423.957735944442
+      },
+      {
+        "sentence_id": 438,
+        "domain": "ua_asr",
+        "reference": "жителі британського містечка постраждали через бетмена",
+        "selected": "жителі британського містечка постраждали через через бетмена",
+        "error_type": "insertion",
+        "perplexity_reference": 18114.54375177317,
+        "perplexity_selected": 12055.031314672817
+      },
+      {
+        "sentence_id": 26,
+        "domain": "ua_asr",
+        "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+        "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+        "error_type": "other",
+        "perplexity_reference": 12979.728998494047,
+        "perplexity_selected": 7142.089511565697
+      }
+    ]
+  }
+}

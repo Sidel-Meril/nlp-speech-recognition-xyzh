@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 321763.5820772786,
+      "perplexity_selected": 76208.36421814557
+    },
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 238029.94733329455,
+      "perplexity_selected": 69494.5734158433
+    },
+    {
+      "sentence_id": 412,
+      "domain": "ua_asr",
+      "reference": "vici gaming чемпіон epicenter major",
+      "selected": "vici gaming чемпіон чембіон epicenter major",
+      "error_type": "insertion",
+      "perplexity_reference": 889735.0751507088,
+      "perplexity_selected": 816577.6279021342
+    },
+    {
+      "sentence_id": 1,
+      "domain": "ua_asr",
+      "reference": "вайлдер ортіс відео нокауту",
+      "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+      "error_type": "other",
+      "perplexity_reference": 714824.46761316,
+      "perplexity_selected": 647678.3879098968
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 95456.28225235165,
+      "perplexity_selected": 49677.02141654691
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 105168.03847106604,
+      "perplexity_selected": 75179.80171611239
+    },
+    {
+      "sentence_id": 264,
+      "domain": "ua_asr",
+      "reference": "в уельському місті конуї офіційно призначили нового блазня",
+      "selected": "в в уельському місті конуї офіційно призначили нового блазня",
+      "error_type": "insertion",
+      "perplexity_reference": 56588.225830994816,
+      "perplexity_selected": 31093.759715054617
+    },
+    {
+      "sentence_id": 379,
+      "domain": "ua_asr",
+      "reference": "lg презентувала унікальний прозорий телевізор що можна заховати у меблях",
+      "selected": "lg презентувала унікальний прозорий телевізор що можна можна заховати у меблях",
+      "error_type": "insertion",
+      "perplexity_reference": 65683.69572165313,
+      "perplexity_selected": 49935.492849324546
+    },
+    {
+      "sentence_id": 25,
+      "domain": "ua_asr",
+      "reference": "вчені відтворили звучання відомої середньовічної мелодії",
+      "selected": "вчені відтворили звучання відомої відомої середньовічної мелодії",
+      "error_type": "insertion",
+      "perplexity_reference": 210150.34662668416,
+      "perplexity_selected": 195333.1006803706
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 61501.75385049786,
+      "perplexity_selected": 47825.76676075701
+    },
+    {
+      "sentence_id": 317,
+      "domain": "ua_asr",
+      "reference": "легендарний російський мандрівник загинув під колесами вантажівки",
+      "selected": "легендарний російський мандрівник загинув загинув під калесами вантажівки",
+      "error_type": "other",
+      "perplexity_reference": 75169.45687881633,
+      "perplexity_selected": 62228.478356709726
+    },
+    {
+      "sentence_id": 442,
+      "domain": "ua_asr",
+      "reference": "мзс франції вважає очільника мзс британії джонсона брехуном",
+      "selected": "мзс франції вважає вважає очільника мзс британії джонсона брехуном",
+      "error_type": "insertion",
+      "perplexity_reference": 47165.76683487444,
+      "perplexity_selected": 35483.35435733645
+    }
+  ]
+}

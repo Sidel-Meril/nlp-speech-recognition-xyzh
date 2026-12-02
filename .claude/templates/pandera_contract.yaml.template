@@ -1,0 +1,52 @@
+# Scaffold for notebooks/pandera-contract.yaml
+# Replace every __TOKEN__ with a real column name, dtype, or bound.
+# Delete a column whose role is absent. Delete a check key that would hide
+# rows the audit must still see (a zero to inspect, a repeated key that may
+# be a second event, a gap, a split, or the sample itself).
+# Chronology, descriptor consistency, aggregation, calendar gaps, distribution
+# change, split leakage, and the sampling caveat stay in the notebook.
+# Load with pandera.pandas.DataFrameSchema.from_yaml. See
+# .claude/rules/pandera-contract.md.
+
+schema_type: dataframe
+api: pandas
+columns:
+  __EVENT__:
+    dtype: datetime64[ns]
+    nullable: false
+    # Date range, only when the documentation declares a window:
+    # greater_than_or_equal_to: __WINDOW_START__
+    # less_than_or_equal_to: __WINDOW_END__
+  __MEASURE__:
+    dtype: float64
+    nullable: false
+    greater_than_or_equal_to: 0
+    # not_equal_to: 0
+  __VALUE__:
+    dtype: float64
+    nullable: true
+    greater_than_or_equal_to: 0
+  __ENTITY__:
+    dtype: string[pyarrow]
+    nullable: false
+  __SUBJECT__:
+    dtype: string[pyarrow]
+    nullable: true
+  __CODE__:
+    dtype: string[pyarrow]
+    nullable: true
+    # isin:
+    #   - __CODE_VALUE__
+  __LABEL__:
+    dtype: string[pyarrow]
+    nullable: true
+  __DESCRIPTOR__:
+    dtype: string[pyarrow]
+    nullable: true
+# unique:
+#   - __ENTITY__
+#   - __EVENT__
+#   - __SUBJECT__
+coerce: true
+strict: true
+ordered: true

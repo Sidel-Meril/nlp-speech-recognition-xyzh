@@ -1,0 +1,1010 @@
+{
+  "source": "reports/experiments/trial_004_o1_n100000/typical_errors_test.json",
+  "model": {
+    "path": "retrained from reports/experiments/trial_004_o1_n100000/trial_card.json",
+    "order": 1,
+    "n_sentences": 100000
+  },
+  "selection_rule": "lowest per-word perplexity: 10 ** (-log10 P(sentence + </s>) / n_words)",
+  "word_bonus_common_interval": {
+    "beta_min": 1.7584,
+    "beta_max": 0.2375,
+    "one_beta_fixes_all_feasible": false
+  },
+  "summary": {
+    "primary": [
+      {
+        "cause": "length_normalization",
+        "sentence_ids": [
+          324,
+          267,
+          343,
+          288,
+          26,
+          60,
+          25,
+          32,
+          133,
+          264,
+          187,
+          438
+        ],
+        "count": 12,
+        "explanation": "12 of 12 errors: the reference is more probable as a whole sentence but loses because the model divides by the word count; the selected candidate has more words, each cheaper than the reference's average word."
+      }
+    ],
+    "contributing": [
+      {
+        "cause": "cheap_repetition",
+        "sentence_ids": [
+          343,
+          288,
+          26,
+          60,
+          25,
+          133,
+          264,
+          438
+        ],
+        "count": 8,
+        "explanation": "8 of 12 errors: an inserted word costs less than the reference's average word."
+      },
+      {
+        "cause": "oov_in_reference",
+        "sentence_ids": [
+          324,
+          267,
+          343,
+          288,
+          26,
+          133,
+          264
+        ],
+        "count": 7,
+        "explanation": "7 of 12 errors: unknown reference words lower the reference's average."
+      },
+      {
+        "cause": "tokenization_split",
+        "sentence_ids": [
+          324,
+          267,
+          288,
+          32
+        ],
+        "count": 4,
+        "explanation": "4 of 12 errors: a hyphenated reference word loses to its space-split form."
+      },
+      {
+        "cause": "oov_tie",
+        "sentence_ids": [
+          343,
+          264
+        ],
+        "count": 2,
+        "explanation": "2 of 12 errors: misspellings tie exactly with the reference through the shared <unk> score."
+      }
+    ],
+    "fix_coverage": "Plain total probability picks the reference in 10 of 12 errors; no single word bonus fixes all feasible errors (they need beta >= 1.7584 and beta <= 0.2375). 1 error(s) cannot be fixed by any word bonus, and 2 contain exact <unk> ties that no scoring rule can break."
+  },
+  "errors": [
+    {
+      "sentence_id": 324,
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "replace",
+          "reference": [
+            "по-європейськи"
+          ],
+          "selected": [
+            "по",
+            "європейське"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "tokenization_split"
+      ],
+      "explanation": "The selected candidate replaces 'по-європейськи' with 'по європейське'. The reference is more probable as a sentence (-22.64 against -24.49) but has 4 words against 5; per word the selected candidate averages -4.90 against -5.66, so its perplexity is 79,138 against 457,679. 'по-європейськи' is unknown to the model at -6.27; the split form costs 'по' -2.85, 'європейське' -5.27. The reference contains unknown words ('по-європейськи' -6.27), which lower its average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -22.64,
+          "selected": -24.49
+        },
+        "n_words": {
+          "reference": 4,
+          "selected": 5
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.66,
+          "selected": -4.9
+        },
+        "perplexity": {
+          "reference": 457678.9,
+          "selected": 79138.1
+        },
+        "reference_rank_by_perplexity": 8,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "по-європейськи",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "по",
+            "side": "selected",
+            "log10_prob": -2.85,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 3723
+          },
+          {
+            "word": "європейське",
+            "side": "selected",
+            "log10_prob": -5.27,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 14
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 1.8497,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 1.85) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 267,
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "replace",
+          "reference": [
+            "з-під"
+          ],
+          "selected": [
+            "з",
+            "під"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "tokenization_split"
+      ],
+      "explanation": "The selected candidate replaces 'з-під' with 'з під'. The reference is more probable as a sentence (-39.31 against -39.55) but has 7 words against 8; per word the selected candidate averages -4.94 against -5.62, so its perplexity is 87,836 against 413,028. 'з-під' is known (102 corpus occurrences) at -4.46; the split form costs 'з' -1.90, 'під' -2.79. The reference contains unknown words ('геологи' -6.27), which lower its average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -39.31,
+          "selected": -39.55
+        },
+        "n_words": {
+          "reference": 7,
+          "selected": 8
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.62,
+          "selected": -4.94
+        },
+        "perplexity": {
+          "reference": 413027.7,
+          "selected": 87835.5
+        },
+        "reference_rank_by_perplexity": 8,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "з-під",
+            "side": "reference",
+            "log10_prob": -4.46,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 102
+          },
+          {
+            "word": "з",
+            "side": "selected",
+            "log10_prob": -1.9,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 33137
+          },
+          {
+            "word": "під",
+            "side": "selected",
+            "log10_prob": -2.79,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 4292
+          },
+          {
+            "word": "геологи",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 0.2375,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 0.24) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 343,
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "знайшли"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "cheap_repetition",
+        "oov_tie"
+      ],
+      "explanation": "The selected candidate inserts 'знайшли'. The reference is more probable as a sentence (-22.22 against -26.43) but has 4 words against 5; per word the selected candidate averages -5.29 against -5.56, so its perplexity is 192,768 against 359,517. 'знайшли' is a repeat of its neighbour costing -4.20, above the reference's average of -5.56 per word, so it improves the average. The reference contains unknown words ('диявольську' -6.27, 'орхідею' -6.27), which lower its average. 3 other candidate(s) tie exactly with the reference because their misspelled words are unknown too and share the <unk> score.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -22.22,
+          "selected": -26.43
+        },
+        "n_words": {
+          "reference": 4,
+          "selected": 5
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.56,
+          "selected": -5.29
+        },
+        "perplexity": {
+          "reference": 359517.2,
+          "selected": 192768.3
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "знайшли",
+            "side": "selected",
+            "log10_prob": -4.2,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 182
+          },
+          {
+            "word": "диявольську",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "орхідею",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 4.2023,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": [
+            "вчені знайшли діявольсьгу оргідею",
+            "вчені знайшли диявольську орхітею",
+            "вчені знайшли диявольську архідею"
+          ]
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 4.20) picks the reference over every other candidate. The exact ties remain and are decided by slot order until the missing words are in the vocabulary (more training text or a subword model)."
+    },
+    {
+      "sentence_id": 288,
+      "reference": "останки ексватажка ід аль-багдаді поховали в морі",
+      "selected": "останки ексватажка ід аль багдаді поховали в морі морі",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "replace",
+          "reference": [
+            "аль-багдаді"
+          ],
+          "selected": [
+            "аль",
+            "багдаді"
+          ]
+        },
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "морі"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "tokenization_split",
+        "cheap_repetition"
+      ],
+      "explanation": "The selected candidate replaces 'аль-багдаді' with 'аль багдаді' and inserts 'морі'. The reference is more probable as a sentence (-36.75 against -45.42) but has 7 words against 9; per word the selected candidate averages -5.05 against -5.25, so its perplexity is 111,454 against 178,103. 'аль-багдаді' is unknown to the model at -6.27; the split form costs 'аль' -5.11, 'багдаді' -5.32. 'морі' is a repeat of its neighbour costing -4.51, above the reference's average of -5.25 per word, so it improves the average. The reference contains unknown words ('ексватажка' -6.27, 'аль-багдаді' -6.27), which lower its average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -36.75,
+          "selected": -45.42
+        },
+        "n_words": {
+          "reference": 7,
+          "selected": 9
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.25,
+          "selected": -5.05
+        },
+        "perplexity": {
+          "reference": 178103.3,
+          "selected": 111453.9
+        },
+        "reference_rank_by_perplexity": 5,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "аль-багдаді",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "аль",
+            "side": "selected",
+            "log10_prob": -5.11,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 23
+          },
+          {
+            "word": "багдаді",
+            "side": "selected",
+            "log10_prob": -5.32,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 25
+          },
+          {
+            "word": "морі",
+            "side": "selected",
+            "log10_prob": -4.51,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 86
+          },
+          {
+            "word": "ексватажка",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 4.16,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 4.16) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 26,
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "в"
+          ]
+        },
+        {
+          "op": "replace",
+          "reference": [
+            "додивлявся"
+          ],
+          "selected": [
+            "дотивлявся"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "cheap_repetition"
+      ],
+      "explanation": "The selected candidate inserts 'в' and replaces 'додивлявся' with 'дотивлявся'. The reference is more probable as a sentence (-40.36 against -42.11) but has 8 words against 9; per word the selected candidate averages -4.68 against -5.04, so its perplexity is 47,786 against 110,768. 'в' is a repeat of its neighbour costing -1.76, above the reference's average of -5.04 per word, so it improves the average. 'додивлявся' and 'дотивлявся' are both unknown and score the same (-6.27). The reference contains unknown words ('ференцвароша' -6.27, 'додивлявся' -6.27), which lower its average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -40.36,
+          "selected": -42.11
+        },
+        "n_words": {
+          "reference": 8,
+          "selected": 9
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.04,
+          "selected": -4.68
+        },
+        "perplexity": {
+          "reference": 110767.6,
+          "selected": 47786.0
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "в",
+            "side": "selected",
+            "log10_prob": -1.76,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 46499
+          },
+          {
+            "word": "додивлявся",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "дотивлявся",
+            "side": "selected",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "ференцвароша",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": 1.7584,
+          "beta_max": 1.7584,
+          "feasible": false,
+          "beta_0_picks_reference": false,
+          "ties": []
+        }
+      },
+      "fix_hint": "No word bonus helps: the bounds coincide at beta = 1.76, where the reference only ties with a shorter and a longer candidate; any other beta lets one of them win. The fix is in the n-gram statistics (more or in-domain training text)."
+    },
+    {
+      "sentence_id": 60,
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "відео"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "cheap_repetition"
+      ],
+      "explanation": "The selected candidate inserts 'відео'. The reference is more probable as a sentence (-25.95 against -29.82) but has 5 words against 6; per word the selected candidate averages -4.97 against -5.19, so its perplexity is 93,349 against 155,056. 'відео' is a repeat of its neighbour costing -3.87, above the reference's average of -5.19 per word, so it improves the average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -25.95,
+          "selected": -29.82
+        },
+        "n_words": {
+          "reference": 5,
+          "selected": 6
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.19,
+          "selected": -4.97
+        },
+        "perplexity": {
+          "reference": 155055.9,
+          "selected": 93349.1
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "відео",
+            "side": "selected",
+            "log10_prob": -3.87,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 360
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 3.8683,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 3.87) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 25,
+      "reference": "вчені відтворили звучання відомої середньовічної мелодії",
+      "selected": "вчені відтворили звучання відомої відомої середньовічної мелодії",
+      "error_type": "insertion",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "відомої"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "cheap_repetition"
+      ],
+      "explanation": "The selected candidate inserts 'відомої'. The reference is more probable as a sentence (-33.39 against -38.57) but has 6 words against 7; per word the selected candidate averages -5.51 against -5.56, so its perplexity is 323,911 against 367,107. 'відомої' is a repeat of its neighbour costing -5.18, above the reference's average of -5.56 per word, so it improves the average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -33.39,
+          "selected": -38.57
+        },
+        "n_words": {
+          "reference": 6,
+          "selected": 7
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.56,
+          "selected": -5.51
+        },
+        "perplexity": {
+          "reference": 367107.0,
+          "selected": 323911.1
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "відомої",
+            "side": "selected",
+            "log10_prob": -5.18,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 19
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 5.1842,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 5.18) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 32,
+      "reference": "проросійського лідера опозиції молдови звільнили з-під варти",
+      "selected": "проросійського лідера опозиції молдови звільнили з під варти",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "replace",
+          "reference": [
+            "з-під"
+          ],
+          "selected": [
+            "з",
+            "під"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "tokenization_split"
+      ],
+      "explanation": "The selected candidate replaces 'з-під' with 'з під'. The reference is more probable as a sentence (-32.86 against -33.09) but has 7 words against 8; per word the selected candidate averages -4.14 against -4.69, so its perplexity is 13,703 against 49,416. 'з-під' is known (102 corpus occurrences) at -4.46; the split form costs 'з' -1.90, 'під' -2.79.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -32.86,
+          "selected": -33.09
+        },
+        "n_words": {
+          "reference": 7,
+          "selected": 8
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -4.69,
+          "selected": -4.14
+        },
+        "perplexity": {
+          "reference": 49415.7,
+          "selected": 13703.2
+        },
+        "reference_rank_by_perplexity": 7,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "з-під",
+            "side": "reference",
+            "log10_prob": -4.46,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 102
+          },
+          {
+            "word": "з",
+            "side": "selected",
+            "log10_prob": -1.9,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 33137
+          },
+          {
+            "word": "під",
+            "side": "selected",
+            "log10_prob": -2.79,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 4292
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 0.2375,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 0.24) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 133,
+      "reference": "перший пілотований політ copterpack відео",
+      "selected": "перший перший пілотований боліт copterpack відео",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "перший"
+          ]
+        },
+        {
+          "op": "replace",
+          "reference": [
+            "політ"
+          ],
+          "selected": [
+            "боліт"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "cheap_repetition"
+      ],
+      "explanation": "The selected candidate inserts 'перший' and replaces 'політ' with 'боліт'. The reference is more probable as a sentence (-25.97 against -30.52) but has 5 words against 6; per word the selected candidate averages -5.09 against -5.19, so its perplexity is 122,115 against 156,595. 'перший' is a repeat of its neighbour costing -3.52, above the reference's average of -5.19 per word, so it improves the average. The reference contains unknown words ('copterpack' -6.27), which lower its average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -25.97,
+          "selected": -30.52
+        },
+        "n_words": {
+          "reference": 5,
+          "selected": 6
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -5.19,
+          "selected": -5.09
+        },
+        "perplexity": {
+          "reference": 156594.7,
+          "selected": 122114.8
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "перший",
+            "side": "selected",
+            "log10_prob": -3.52,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 826
+          },
+          {
+            "word": "політ",
+            "side": "reference",
+            "log10_prob": -4.93,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 33
+          },
+          {
+            "word": "боліт",
+            "side": "selected",
+            "log10_prob": -5.96,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 2
+          },
+          {
+            "word": "copterpack",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 4.5467,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 4.55) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 264,
+      "reference": "в уельському місті конуї офіційно призначили нового блазня",
+      "selected": "в в уельському місті конуї офіційно призначили нового блазня",
+      "error_type": "insertion",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "в"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "oov_in_reference",
+        "cheap_repetition",
+        "oov_tie"
+      ],
+      "explanation": "The selected candidate inserts 'в'. The reference is more probable as a sentence (-38.28 against -40.04) but has 8 words against 9; per word the selected candidate averages -4.45 against -4.79, so its perplexity is 28,124 against 61,011. 'в' is a repeat of its neighbour costing -1.76, above the reference's average of -4.79 per word, so it improves the average. The reference contains unknown words ('уельському' -6.27, 'конуї' -6.27, 'блазня' -6.27), which lower its average. 1 other candidate(s) tie exactly with the reference because their misspelled words are unknown too and share the <unk> score.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -38.28,
+          "selected": -40.04
+        },
+        "n_words": {
+          "reference": 8,
+          "selected": 9
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -4.79,
+          "selected": -4.45
+        },
+        "perplexity": {
+          "reference": 61011.4,
+          "selected": 28124.0
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "в",
+            "side": "selected",
+            "log10_prob": -1.76,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 46499
+          },
+          {
+            "word": "уельському",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "конуї",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          },
+          {
+            "word": "блазня",
+            "side": "reference",
+            "log10_prob": -6.27,
+            "oov": true,
+            "ngram_length": 1,
+            "corpus_count": 0
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": 1.7584,
+          "beta_max": 1.7584,
+          "feasible": true,
+          "beta_0_picks_reference": false,
+          "ties": [
+            "в уельському місті конуї офіційно призначили нового бласня"
+          ]
+        }
+      },
+      "fix_hint": "A word bonus between 1.76 and 1.76 picks the reference; plain total probability would pick a different, shorter candidate. The exact ties remain and are decided by slot order until the missing words are in the vocabulary (more training text or a subword model)."
+    },
+    {
+      "sentence_id": 187,
+      "reference": "льюїс хемілтон мерседес найкраща команда а феррарі більш голодна",
+      "selected": "льюїс хемілтон мерседес найкраща команда а феррари більш більш більш голодна",
+      "error_type": "other",
+      "diff": [
+        {
+          "op": "replace",
+          "reference": [
+            "феррарі"
+          ],
+          "selected": [
+            "феррари",
+            "більш",
+            "більш"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization"
+      ],
+      "explanation": "The selected candidate replaces 'феррарі' with 'феррари більш більш'. The reference is more probable as a sentence (-43.96 against -51.48) but has 9 words against 11; per word the selected candidate averages -4.68 against -4.88, so its perplexity is 47,881 against 76,709.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -43.96,
+          "selected": -51.48
+        },
+        "n_words": {
+          "reference": 9,
+          "selected": 11
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -4.88,
+          "selected": -4.68
+        },
+        "perplexity": {
+          "reference": 76709.4,
+          "selected": 47880.9
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 3.7591,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 3.76) picks the reference over every other candidate."
+    },
+    {
+      "sentence_id": 438,
+      "reference": "жителі британського містечка постраждали через бетмена",
+      "selected": "жителі британського містечка постраждали через через бетмена",
+      "error_type": "insertion",
+      "diff": [
+        {
+          "op": "insert",
+          "reference": [],
+          "selected": [
+            "через"
+          ]
+        }
+      ],
+      "causes": [
+        "length_normalization",
+        "cheap_repetition"
+      ],
+      "explanation": "The selected candidate inserts 'через'. The reference is more probable as a sentence (-28.65 against -31.66) but has 6 words against 7; per word the selected candidate averages -4.52 against -4.77, so its perplexity is 33,337 against 59,506. 'через' is a repeat of its neighbour costing -3.01, above the reference's average of -4.77 per word, so it improves the average.",
+      "evidence": {
+        "total_log10_prob": {
+          "reference": -28.65,
+          "selected": -31.66
+        },
+        "n_words": {
+          "reference": 6,
+          "selected": 7
+        },
+        "mean_log10_prob_per_word": {
+          "reference": -4.77,
+          "selected": -4.52
+        },
+        "perplexity": {
+          "reference": 59506.5,
+          "selected": 33337.3
+        },
+        "reference_rank_by_perplexity": 2,
+        "n_candidates": 8,
+        "key_words": [
+          {
+            "word": "через",
+            "side": "selected",
+            "log10_prob": -3.01,
+            "oov": false,
+            "ngram_length": 1,
+            "corpus_count": 2580
+          }
+        ],
+        "word_bonus_interval": {
+          "beta_min": null,
+          "beta_max": 3.0131,
+          "feasible": true,
+          "beta_0_picks_reference": true,
+          "ties": []
+        }
+      },
+      "fix_hint": "Plain total probability (or a word bonus up to 3.01) picks the reference over every other candidate."
+    }
+  ]
+}

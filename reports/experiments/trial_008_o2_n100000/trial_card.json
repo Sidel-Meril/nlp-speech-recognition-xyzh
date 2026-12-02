@@ -1,0 +1,93 @@
+{
+  "tuning": {
+    "trial": 8,
+    "experiment": "trial_008_o2_n100000",
+    "n_sentences_requested": 100000
+  },
+  "train_params": {
+    "ngram": 2,
+    "n_sentences": 100000
+  },
+  "n_tokens": 1660956,
+  "n_test": 500,
+  "trainer": "kenlm",
+  "metrics": {
+    "test": {
+      "accuracy": 0.86,
+      "roc_auc": 0.668584857142857,
+      "candidate_logprob": -36.279535291671756,
+      "candidate_perplexity": 29002.46979696685,
+      "accuracy_by_ngram": {
+        "1": 0.756,
+        "2": 0.86,
+        "3": null
+      },
+      "perplexity_by_ngram": {
+        "1": 41280.53047998455,
+        "2": 31487.983964339317,
+        "3": null
+      },
+      "error_counts": {
+        "other": 22,
+        "insertion": 42,
+        "substitution": 6
+      },
+      "n_samples": 500,
+      "runtime_seconds": 0.1565851439954713,
+      "runtime_ms_per_sample": 0.3131702879909426,
+      "memory_peak_mb": 2112.046875,
+      "memory_rss_mb": 1175.27734375,
+      "memory_scoring_mb": 0.0,
+      "gpu_memory_mb": null
+    }
+  },
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 426339.89491382154,
+        "perplexity_selected": 79378.14173541217
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 277754.26480680564,
+        "perplexity_selected": 87757.84338469179
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 1319298.9242392213,
+        "perplexity_selected": 1173762.088653941
+      },
+      {
+        "sentence_id": 87,
+        "domain": "ua_asr",
+        "reference": "pokemon go здатна заподіяти шкоду гравцеві поліція нью-йорка",
+        "selected": "pokemon go здатна заподіяти шкоду гравцеві поліція нью йорка",
+        "error_type": "other",
+        "perplexity_reference": 274424.9751650331,
+        "perplexity_selected": 137390.54022235653
+      },
+      {
+        "sentence_id": 204,
+        "domain": "ua_asr",
+        "reference": "валенсія націлилася на алькасера",
+        "selected": "валенсія валенсія націлилася на алькасера",
+        "error_type": "insertion",
+        "perplexity_reference": 292578.7568067169,
+        "perplexity_selected": 243883.18285421963
+      }
+    ]
+  }
+}

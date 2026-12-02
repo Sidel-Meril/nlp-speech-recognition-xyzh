@@ -1,0 +1,162 @@
+{
+  "params": {
+    "ngram": 2,
+    "n_sentences": 100000
+  },
+  "test_accuracy": 0.86,
+  "experiment": "trial_008_o2_n100000",
+  "n_trials": 15,
+  "n_test": 500,
+  "trials": [
+    {
+      "experiment": "trial_000_o3_n10000",
+      "n_sentences": 10000,
+      "n_sentences_requested": 10000,
+      "ngram": 3,
+      "test_accuracy": 0.81,
+      "test_candidate_perplexity": 20031.29137906291,
+      "test_roc_auc": 0.6255928571428572,
+      "trial": 0
+    },
+    {
+      "experiment": "trial_001_o3_n5000",
+      "n_sentences": 5000,
+      "n_sentences_requested": 5000,
+      "ngram": 3,
+      "test_accuracy": 0.802,
+      "test_candidate_perplexity": 15971.133324639213,
+      "test_roc_auc": 0.61788,
+      "trial": 1
+    },
+    {
+      "experiment": "trial_002_o2_n50000",
+      "n_sentences": 50000,
+      "n_sentences_requested": 50000,
+      "ngram": 2,
+      "test_accuracy": 0.842,
+      "test_candidate_perplexity": 27516.048369604934,
+      "test_roc_auc": 0.6554971428571429,
+      "trial": 2
+    },
+    {
+      "experiment": "trial_003_o3_n1000",
+      "n_sentences": 1000,
+      "n_sentences_requested": 1000,
+      "ngram": 3,
+      "test_accuracy": 0.788,
+      "test_candidate_perplexity": 7308.88939929886,
+      "test_roc_auc": 0.6048205714285715,
+      "trial": 3
+    },
+    {
+      "experiment": "trial_004_o1_n100000",
+      "n_sentences": 100000,
+      "n_sentences_requested": 100000,
+      "ngram": 1,
+      "test_accuracy": 0.77,
+      "test_candidate_perplexity": 48338.793533855736,
+      "test_roc_auc": 0.6532359999999999,
+      "trial": 4
+    },
+    {
+      "experiment": "trial_005_o1_n1000",
+      "n_sentences": 1000,
+      "n_sentences_requested": 1000,
+      "ngram": 1,
+      "test_accuracy": 0.756,
+      "test_candidate_perplexity": 8077.9253023557885,
+      "test_roc_auc": 0.6061382857142857,
+      "trial": 5
+    },
+    {
+      "experiment": "trial_006_o2_n1000",
+      "n_sentences": 1000,
+      "n_sentences_requested": 1000,
+      "ngram": 2,
+      "test_accuracy": 0.784,
+      "test_candidate_perplexity": 7427.506468418164,
+      "test_roc_auc": 0.6047074285714286,
+      "trial": 6
+    },
+    {
+      "experiment": "trial_007_o3_n100000",
+      "n_sentences": 100000,
+      "n_sentences_requested": 100000,
+      "ngram": 3,
+      "test_accuracy": 0.858,
+      "test_candidate_perplexity": 28164.249691045447,
+      "test_roc_auc": 0.6680905714285714,
+      "trial": 7
+    },
+    {
+      "experiment": "trial_008_o2_n100000",
+      "n_sentences": 100000,
+      "n_sentences_requested": 100000,
+      "ngram": 2,
+      "test_accuracy": 0.86,
+      "test_candidate_perplexity": 29002.46979696685,
+      "test_roc_auc": 0.668584857142857,
+      "trial": 8
+    },
+    {
+      "experiment": "trial_009_o2_n10000",
+      "n_sentences": 10000,
+      "n_sentences_requested": 10000,
+      "ngram": 2,
+      "test_accuracy": 0.808,
+      "test_candidate_perplexity": 20482.51881391835,
+      "test_roc_auc": 0.6252465714285714,
+      "trial": 9
+    },
+    {
+      "experiment": "trial_010_o3_n50000",
+      "n_sentences": 50000,
+      "n_sentences_requested": 50000,
+      "ngram": 3,
+      "test_accuracy": 0.846,
+      "test_candidate_perplexity": 26807.584575822457,
+      "test_roc_auc": 0.6558762857142857,
+      "trial": 10
+    },
+    {
+      "experiment": "trial_011_o1_n5000",
+      "n_sentences": 5000,
+      "n_sentences_requested": 5000,
+      "ngram": 1,
+      "test_accuracy": 0.772,
+      "test_candidate_perplexity": 18869.104585510107,
+      "test_roc_auc": 0.6171477142857142,
+      "trial": 11
+    },
+    {
+      "experiment": "trial_012_o1_n10000",
+      "n_sentences": 10000,
+      "n_sentences_requested": 10000,
+      "ngram": 1,
+      "test_accuracy": 0.772,
+      "test_candidate_perplexity": 25225.309658054208,
+      "test_roc_auc": 0.6245565714285715,
+      "trial": 12
+    },
+    {
+      "experiment": "trial_013_o1_n50000",
+      "n_sentences": 50000,
+      "n_sentences_requested": 50000,
+      "ngram": 1,
+      "test_accuracy": 0.772,
+      "test_candidate_perplexity": 40941.516872233646,
+      "test_roc_auc": 0.6439737142857143,
+      "trial": 13
+    },
+    {
+      "experiment": "trial_014_o2_n5000",
+      "n_sentences": 5000,
+      "n_sentences_requested": 5000,
+      "ngram": 2,
+      "test_accuracy": 0.796,
+      "test_candidate_perplexity": 16289.756213534863,
+      "test_roc_auc": 0.6172828571428571,
+      "trial": 14
+    }
+  ]
+}

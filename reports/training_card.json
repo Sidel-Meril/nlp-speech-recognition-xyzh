@@ -1,0 +1,159 @@
+{
+  "corpus": "UberText 2.0",
+  "page": "https://lang.org.ua/en/ubertext/",
+  "citation": "Chaplynskyi, 2023, Introducing UberText 2.0, UNLP",
+  "layer": "sentenced text_only filter_rus_gcld+short",
+  "published_sentences": 156053481,
+  "published_tokens": 2489454148,
+  "published_sentenced_file_mb": {
+    "court": 300,
+    "fiction": 398,
+    "news": 3400,
+    "social": 87,
+    "wikipedia": 803
+  },
+  "published_tokens_by_domain": {
+    "court": 285252442,
+    "fiction": 253321894,
+    "news": 2172526177,
+    "social": 63472353,
+    "wikipedia": 499603082
+  },
+  "estimated_sentences_by_domain": {
+    "court": 13595676,
+    "fiction": 12073805,
+    "news": 103546748,
+    "social": 3025214,
+    "wikipedia": 23812037
+  },
+  "estimated_sentences_method": "published_sentences * domain share of published_tokens_by_domain (preprint Table 1)",
+  "files": {
+    "court": "https://lang.org.ua/static/downloads/ubertext2.0/court/sentenced/ubertext.court.filter_rus_gcld+short.text_only.txt.bz2",
+    "fiction": "https://lang.org.ua/static/downloads/ubertext2.0/fiction/sentenced/ubertext.fiction.filter_rus_gcld+short.text_only.txt.bz2",
+    "news": "https://lang.org.ua/static/downloads/ubertext2.0/news/sentenced/ubertext.news.filter_rus_gcld+short.text_only.txt.bz2",
+    "social": "https://lang.org.ua/static/downloads/ubertext2.0/social/sentenced/ubertext.social.filter_rus_gcld+short.text_only.txt.bz2",
+    "wikipedia": "https://lang.org.ua/static/downloads/ubertext2.0/wikipedia/sentenced/ubertext.wikipedia.filter_rus_gcld+short.text_only.txt.bz2"
+  },
+  "fraction": 0.001,
+  "sample_target_by_domain": {
+    "court": 13596,
+    "fiction": 12074,
+    "news": 103547,
+    "social": 3025,
+    "wikipedia": 23812
+  },
+  "scan_factor": 30,
+  "downloaded_sentences": 156054,
+  "downloaded_by_domain": {
+    "court": 13596,
+    "fiction": 12074,
+    "news": 103547,
+    "social": 3025,
+    "wikipedia": 23812
+  },
+  "sentences_after_preprocess": 151639,
+  "tokens_after_preprocess": 2517222,
+  "modeled_by_domain": {
+    "news": 102934,
+    "wikipedia": 23063,
+    "fiction": 11926,
+    "court": 11161,
+    "social": 2555
+  },
+  "dataset_features": {
+    "min_tokens": 2,
+    "max_tokens": 60
+  },
+  "train_params": {
+    "ngram": 2,
+    "corpus_fraction": 0.6594609566140637
+  },
+  "eval": {
+    "n_candidates": 5
+  },
+  "n_train": 151639,
+  "n_test": 0,
+  "kenlm": "models/kenlm/kenlm_o2_f66.klm",
+  "n_sentences": 100000,
+  "n_tokens": 1660956,
+  "trainer": "kenlm",
+  "metrics": {
+    "train": {
+      "accuracy": 0.7978422437499588,
+      "roc_auc": 0.6581503822980412,
+      "candidate_logprob": -41.323089185814254,
+      "candidate_perplexity": 10185.699087811907,
+      "accuracy_by_ngram": {
+        "1": 0.25891096617624754,
+        "2": 0.7978422437499588,
+        "3": null
+      },
+      "perplexity_by_ngram": {
+        "1": 35935.93768909114,
+        "2": 15302.600678524088,
+        "3": null
+      },
+      "error_counts": {
+        "transposition": 5386,
+        "deletion": 24974,
+        "insertion": 295
+      },
+      "n_samples": 151639,
+      "runtime_seconds": 42.13877208001213,
+      "runtime_ms_per_sample": 0.27788874946426795,
+      "memory_peak_mb": 2080.72265625,
+      "memory_rss_mb": 1389.71484375,
+      "memory_scoring_mb": 262.7734375,
+      "gpu_memory_mb": null
+    }
+  },
+  "typical_errors@5": {
+    "train": [
+      {
+        "sentence_id": 21600,
+        "domain": "fiction",
+        "reference": "ангелом прикидається",
+        "selected": "прикидається ангелом",
+        "error_type": "transposition",
+        "perplexity_reference": 11671848.063210597,
+        "perplexity_selected": 4499002.414042877
+      },
+      {
+        "sentence_id": 88786,
+        "domain": "news",
+        "reference": "хотите убедиться",
+        "selected": "убедиться хотите",
+        "error_type": "transposition",
+        "perplexity_reference": 11671848.063210597,
+        "perplexity_selected": 4499002.414042877
+      },
+      {
+        "sentence_id": 14333,
+        "domain": "fiction",
+        "reference": "харашо робим",
+        "selected": "харашо <unk> робим",
+        "error_type": "insertion",
+        "perplexity_reference": 12352406.506654855,
+        "perplexity_selected": 5214179.4554343745
+      },
+      {
+        "sentence_id": 16450,
+        "domain": "fiction",
+        "reference": "інтересно воюєте",
+        "selected": "інтересно <unk> воюєте",
+        "error_type": "insertion",
+        "perplexity_reference": 12352406.506654855,
+        "perplexity_selected": 5214179.4554343745
+      },
+      {
+        "sentence_id": 16815,
+        "domain": "fiction",
+        "reference": "бавитесь сеньйор",
+        "selected": "бавитесь <unk> сеньйор",
+        "error_type": "insertion",
+        "perplexity_reference": 12352406.506654855,
+        "perplexity_selected": 5214179.4554343745
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 482918.28919201804,
+      "perplexity_selected": 84018.47047765278
+    },
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 270962.2184565223,
+      "perplexity_selected": 81893.69115845367
+    },
+    {
+      "sentence_id": 87,
+      "domain": "ua_asr",
+      "reference": "pokemon go здатна заподіяти шкоду гравцеві поліція нью-йорка",
+      "selected": "pokemon go здатна заподіяти шкоду гравцеві поліція нью йорка",
+      "error_type": "other",
+      "perplexity_reference": 258070.23593030885,
+      "perplexity_selected": 132213.94969477272
+    },
+    {
+      "sentence_id": 1,
+      "domain": "ua_asr",
+      "reference": "вайлдер ортіс відео нокауту",
+      "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+      "error_type": "other",
+      "perplexity_reference": 1165366.4657063817,
+      "perplexity_selected": 1080588.2799848667
+    },
+    {
+      "sentence_id": 204,
+      "domain": "ua_asr",
+      "reference": "валенсія націлилася на алькасера",
+      "selected": "валенсія валенсія націлилася на алькасера",
+      "error_type": "insertion",
+      "perplexity_reference": 269644.67915287823,
+      "perplexity_selected": 227586.87722104168
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 87787.71834435128,
+      "perplexity_selected": 47696.47614783383
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 122419.49134852597,
+      "perplexity_selected": 86426.28107580492
+    },
+    {
+      "sentence_id": 264,
+      "domain": "ua_asr",
+      "reference": "в уельському місті конуї офіційно призначили нового блазня",
+      "selected": "в в уельському місті конуї офіційно призначили нового блазня",
+      "error_type": "insertion",
+      "perplexity_reference": 76355.80565654302,
+      "perplexity_selected": 42007.47904973936
+    },
+    {
+      "sentence_id": 412,
+      "domain": "ua_asr",
+      "reference": "vici gaming чемпіон epicenter major",
+      "selected": "vici gaming чемпіон epicenter major major",
+      "error_type": "insertion",
+      "perplexity_reference": 1003807.9236590236,
+      "perplexity_selected": 969821.4665777517
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 99643.79951146657,
+      "perplexity_selected": 69842.66276501777
+    },
+    {
+      "sentence_id": 25,
+      "domain": "ua_asr",
+      "reference": "вчені відтворили звучання відомої середньовічної мелодії",
+      "selected": "вчені відтворили звучання відомої відомої середньовічної мелодії",
+      "error_type": "insertion",
+      "perplexity_reference": 206986.39973578337,
+      "perplexity_selected": 185967.23225420076
+    },
+    {
+      "sentence_id": 379,
+      "domain": "ua_asr",
+      "reference": "lg презентувала унікальний прозорий телевізор що можна заховати у меблях",
+      "selected": "lg презентувала унікальний прозорий телевізор що можна можна заховати у меблях",
+      "error_type": "insertion",
+      "perplexity_reference": 73362.08219421255,
+      "perplexity_selected": 56406.197157664756
+    }
+  ]
+}

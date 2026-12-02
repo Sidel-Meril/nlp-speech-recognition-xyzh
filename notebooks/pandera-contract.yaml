@@ -1,0 +1,37 @@
+# Raw-column contract for the UberText 2.0 training sample written by stage 01
+# (data/raw_ubertext.jsonl): one row per line of the sentenced text_only export.
+# Drafted with pandera.pandas.infer_schema, then edited per .claude/rules/pandera-contract.md.
+# The inferred line_id maximum (156054) was dropped: it is the sample size, not a decision bound.
+#
+# Roles: entity/sentence_id = line_id; text = text; code/source/domain = domain.
+# Absent roles: event time, subject, measure, value, label, document_id, language, split.
+#
+# Kept out of the YAML on purpose, because the rows must stay visible in the audit:
+# duplicate text (repetition is a valid n-gram signal), Unicode/markup/language indicators,
+# sentence and token counts (computed after stage 02 tokenization), split leakage.
+schema_type: dataframe
+api: pandas
+version: "1.0"
+columns:
+  line_id:
+    dtype: int64
+    nullable: false
+    unique: true
+    greater_than_or_equal_to: 1
+  text:
+    dtype: str
+    nullable: false
+    # At least one non-whitespace character: empty and whitespace-only lines are unusable input.
+    str_contains: '\S'
+  domain:
+    dtype: str
+    nullable: false
+    isin:
+      - court
+      - fiction
+      - news
+      - social
+      - wikipedia
+coerce: true
+strict: true
+ordered: true

@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 143279.85814221555,
+      "perplexity_selected": 33720.2151924026
+    },
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 128738.6053431738,
+      "perplexity_selected": 43782.64957178473
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 126422.98781428544,
+      "perplexity_selected": 86067.6688058777
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 55889.656122505054,
+      "perplexity_selected": 25964.880145506362
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 85514.79914478281,
+      "perplexity_selected": 55851.616845296776
+    },
+    {
+      "sentence_id": 32,
+      "domain": "ua_asr",
+      "reference": "проросійського лідера опозиції молдови звільнили з-під варти",
+      "selected": "проросійського лідера опозиції молдови звільнили з під варти",
+      "error_type": "other",
+      "perplexity_reference": 40854.8588404163,
+      "perplexity_selected": 11247.774154275048
+    },
+    {
+      "sentence_id": 318,
+      "domain": "ua_asr",
+      "reference": "джиро д'італія подвійний успіх берналя",
+      "selected": "тжиро д'італія подвійний подвійний успіх берналя",
+      "error_type": "other",
+      "perplexity_reference": 326605.7602555696,
+      "perplexity_selected": 299682.25871368917
+    },
+    {
+      "sentence_id": 438,
+      "domain": "ua_asr",
+      "reference": "жителі британського містечка постраждали через бетмена",
+      "selected": "жителі британського містечка постраждали через через бетмена",
+      "error_type": "insertion",
+      "perplexity_reference": 53573.137727823145,
+      "perplexity_selected": 30398.22523502605
+    },
+    {
+      "sentence_id": 187,
+      "domain": "ua_asr",
+      "reference": "льюїс хемілтон мерседес найкраща команда а феррарі більш голодна",
+      "selected": "льюїс хемілтон мерседес найкраща команда а феррари більш більш більш голодна",
+      "error_type": "other",
+      "perplexity_reference": 46480.37726833162,
+      "perplexity_selected": 30632.96896437973
+    },
+    {
+      "sentence_id": 345,
+      "domain": "ua_asr",
+      "reference": "захисник інтера коларов заразився коронавірусом",
+      "selected": "захисник інтера коларов коларов заразився коронавірусом",
+      "error_type": "insertion",
+      "perplexity_reference": 268021.2695468217,
+      "perplexity_selected": 254164.88561135656
+    },
+    {
+      "sentence_id": 133,
+      "domain": "ua_asr",
+      "reference": "перший пілотований політ copterpack відео",
+      "selected": "перший перший пілотований боліт copterpack відео",
+      "error_type": "other",
+      "perplexity_reference": 57806.67103680186,
+      "perplexity_selected": 44065.20551886793
+    },
+    {
+      "sentence_id": 82,
+      "domain": "ua_asr",
+      "reference": "конгрес сша евакуювали через повітряну тривогу",
+      "selected": "конгрес сша евакуювали через через бовітряну тривогу",
+      "error_type": "other",
+      "perplexity_reference": 38976.82567234463,
+      "perplexity_selected": 25582.67184087259
+    }
+  ]
+}

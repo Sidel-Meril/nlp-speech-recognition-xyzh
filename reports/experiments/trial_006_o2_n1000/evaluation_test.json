@@ -1,0 +1,79 @@
+{
+  "accuracy": 0.784,
+  "roc_auc": 0.6047074285714286,
+  "candidate_logprob": -35.389185592651366,
+  "candidate_perplexity": 7427.506468418164,
+  "accuracy_by_ngram": {
+    "1": 0.77,
+    "2": 0.784,
+    "3": null
+  },
+  "perplexity_by_ngram": {
+    "1": 7783.944130222088,
+    "2": 7814.306926975577,
+    "3": null
+  },
+  "error_counts": {
+    "other": 44,
+    "insertion": 52,
+    "substitution": 12
+  },
+  "n_samples": 500,
+  "runtime_seconds": 0.11994377998053096,
+  "runtime_ms_per_sample": 0.23988755996106192,
+  "memory_peak_mb": 2112.046875,
+  "memory_rss_mb": 1155.04296875,
+  "memory_scoring_mb": 0.0078125,
+  "gpu_memory_mb": null,
+  "n_train": 1000,
+  "n_test": 500,
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 38735.35904785673,
+        "perplexity_selected": 18406.756383920445
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 26951.664308252188,
+        "perplexity_selected": 9755.659199032887
+      },
+      {
+        "sentence_id": 32,
+        "domain": "ua_asr",
+        "reference": "проросійського лідера опозиції молдови звільнили з-під варти",
+        "selected": "проросійського лідера опозиції молдови звільнили з під ворти",
+        "error_type": "other",
+        "perplexity_reference": 21584.37189424451,
+        "perplexity_selected": 8032.786396006319
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 36834.122172688636,
+        "perplexity_selected": 28250.033633915096
+      },
+      {
+        "sentence_id": 135,
+        "domain": "ua_asr",
+        "reference": "коваленко пропустить матч з динамо",
+        "selected": "коваленко пропустить мадч з з динамо",
+        "error_type": "other",
+        "perplexity_reference": 11551.776379622403,
+        "perplexity_selected": 5402.476676065534
+      }
+    ]
+  }
+}

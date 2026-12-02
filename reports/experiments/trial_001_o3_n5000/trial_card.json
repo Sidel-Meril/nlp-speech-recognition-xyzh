@@ -1,0 +1,93 @@
+{
+  "tuning": {
+    "trial": 1,
+    "experiment": "trial_001_o3_n5000",
+    "n_sentences_requested": 5000
+  },
+  "train_params": {
+    "ngram": 3,
+    "n_sentences": 5000
+  },
+  "n_tokens": 83422,
+  "n_test": 500,
+  "trainer": "kenlm",
+  "metrics": {
+    "test": {
+      "accuracy": 0.802,
+      "roc_auc": 0.61788,
+      "candidate_logprob": -37.23517806816101,
+      "candidate_perplexity": 15971.133324639213,
+      "accuracy_by_ngram": {
+        "1": 0.76,
+        "2": 0.8,
+        "3": 0.802
+      },
+      "perplexity_by_ngram": {
+        "1": 17646.02195094632,
+        "2": 16832.948540500434,
+        "3": 16909.460808341653
+      },
+      "error_counts": {
+        "other": 38,
+        "insertion": 55,
+        "substitution": 6
+      },
+      "n_samples": 500,
+      "runtime_seconds": 0.3554749439936131,
+      "runtime_ms_per_sample": 0.7109498879872262,
+      "memory_peak_mb": 2112.046875,
+      "memory_rss_mb": 1130.51953125,
+      "memory_scoring_mb": 0.0,
+      "gpu_memory_mb": null
+    }
+  },
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 123273.41485013806,
+        "perplexity_selected": 44894.45336821914
+      },
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 79913.17912262361,
+        "perplexity_selected": 23259.226518703614
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 133845.15336968208,
+        "perplexity_selected": 109074.17876407222
+      },
+      {
+        "sentence_id": 438,
+        "domain": "ua_asr",
+        "reference": "жителі британського містечка постраждали через бетмена",
+        "selected": "жителі британського містечка постраждали через через бетмена",
+        "error_type": "insertion",
+        "perplexity_reference": 52349.48849085982,
+        "perplexity_selected": 30261.84838901152
+      },
+      {
+        "sentence_id": 318,
+        "domain": "ua_asr",
+        "reference": "джиро д'італія подвійний успіх берналя",
+        "selected": "тжиро д'італія подвійний подвійний успіх берналя",
+        "error_type": "other",
+        "perplexity_reference": 159400.28368143653,
+        "perplexity_selected": 139765.8277665237
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "tuning": {
+    "trial": 9,
+    "experiment": "trial_009_o2_n10000",
+    "n_sentences_requested": 10000
+  },
+  "train_params": {
+    "ngram": 2,
+    "n_sentences": 10000
+  },
+  "n_tokens": 166039,
+  "n_test": 500,
+  "trainer": "kenlm",
+  "metrics": {
+    "test": {
+      "accuracy": 0.808,
+      "roc_auc": 0.6252465714285714,
+      "candidate_logprob": -37.49783411216736,
+      "candidate_perplexity": 20482.51881391835,
+      "accuracy_by_ngram": {
+        "1": 0.764,
+        "2": 0.808,
+        "3": null
+      },
+      "perplexity_by_ngram": {
+        "1": 23092.158756664485,
+        "2": 21707.905414484743,
+        "3": null
+      },
+      "error_counts": {
+        "other": 37,
+        "substitution": 9,
+        "insertion": 50
+      },
+      "n_samples": 500,
+      "runtime_seconds": 0.15240874502342194,
+      "runtime_ms_per_sample": 0.3048174900468439,
+      "memory_peak_mb": 2112.046875,
+      "memory_rss_mb": 1161.76953125,
+      "memory_scoring_mb": 0.0,
+      "gpu_memory_mb": null
+    }
+  },
+  "typical_errors@5": {
+    "test": [
+      {
+        "sentence_id": 267,
+        "domain": "ua_asr",
+        "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+        "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+        "error_type": "other",
+        "perplexity_reference": 117450.46386115706,
+        "perplexity_selected": 34257.540799180686
+      },
+      {
+        "sentence_id": 324,
+        "domain": "ua_asr",
+        "reference": "пивоварський пішов по-європейськи карасьов",
+        "selected": "пивоварський пішов по європейське карасьов",
+        "error_type": "other",
+        "perplexity_reference": 91110.71486879078,
+        "perplexity_selected": 35285.56876589384
+      },
+      {
+        "sentence_id": 1,
+        "domain": "ua_asr",
+        "reference": "вайлдер ортіс відео нокауту",
+        "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+        "error_type": "other",
+        "perplexity_reference": 253049.44827121476,
+        "perplexity_selected": 204979.31608664116
+      },
+      {
+        "sentence_id": 318,
+        "domain": "ua_asr",
+        "reference": "джиро д'італія подвійний успіх берналя",
+        "selected": "тжиро д'італія подвійний подвійний успіх берналя",
+        "error_type": "other",
+        "perplexity_reference": 302548.96359094983,
+        "perplexity_selected": 264311.4405596736
+      },
+      {
+        "sentence_id": 26,
+        "domain": "ua_asr",
+        "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+        "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+        "error_type": "other",
+        "perplexity_reference": 63855.2724283428,
+        "perplexity_selected": 32386.31722447021
+      }
+    ]
+  }
+}

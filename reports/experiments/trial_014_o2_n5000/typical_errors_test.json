@@ -1,0 +1,112 @@
+{
+  "errors": [
+    {
+      "sentence_id": 324,
+      "domain": "ua_asr",
+      "reference": "пивоварський пішов по-європейськи карасьов",
+      "selected": "пивоварський пішов по європейське карасьов",
+      "error_type": "other",
+      "perplexity_reference": 124904.37320638899,
+      "perplexity_selected": 45715.78937590924
+    },
+    {
+      "sentence_id": 267,
+      "domain": "ua_asr",
+      "reference": "геологи запропонували видобувати цінні метали з-під вулканів",
+      "selected": "геологи запропонували видобувати цінні метали з під вулканів",
+      "error_type": "other",
+      "perplexity_reference": 80000.36631981429,
+      "perplexity_selected": 23814.58268853378
+    },
+    {
+      "sentence_id": 1,
+      "domain": "ua_asr",
+      "reference": "вайлдер ортіс відео нокауту",
+      "selected": "вайлдер вайлтер ортіс відео нокоуту нокауту",
+      "error_type": "other",
+      "perplexity_reference": 155631.21580227395,
+      "perplexity_selected": 120610.37251363706
+    },
+    {
+      "sentence_id": 438,
+      "domain": "ua_asr",
+      "reference": "жителі британського містечка постраждали через бетмена",
+      "selected": "жителі британського містечка постраждали через через бетмена",
+      "error_type": "insertion",
+      "perplexity_reference": 53226.893657797395,
+      "perplexity_selected": 30785.82043901283
+    },
+    {
+      "sentence_id": 318,
+      "domain": "ua_asr",
+      "reference": "джиро д'італія подвійний успіх берналя",
+      "selected": "тжиро д'італія подвійний подвійний успіх берналя",
+      "error_type": "other",
+      "perplexity_reference": 160226.5275764468,
+      "perplexity_selected": 140369.29218716946
+    },
+    {
+      "sentence_id": 26,
+      "domain": "ua_asr",
+      "reference": "стаховський матч ференцвароша в літаку додивлявся ребров герой",
+      "selected": "стаховський матч ференцвароша в в літаку дотивлявся ребров герой",
+      "error_type": "other",
+      "perplexity_reference": 41372.16791430487,
+      "perplexity_selected": 21524.149925138525
+    },
+    {
+      "sentence_id": 412,
+      "domain": "ua_asr",
+      "reference": "vici gaming чемпіон epicenter major",
+      "selected": "vici gaming чемпіон чембіон epicenter major",
+      "error_type": "insertion",
+      "perplexity_reference": 139740.0493635287,
+      "perplexity_selected": 125245.12665837108
+    },
+    {
+      "sentence_id": 82,
+      "domain": "ua_asr",
+      "reference": "конгрес сша евакуювали через повітряну тривогу",
+      "selected": "конгрес сша евакуювали через через бовітряну тривогу",
+      "error_type": "other",
+      "perplexity_reference": 35886.1766108066,
+      "perplexity_selected": 22417.098392724038
+    },
+    {
+      "sentence_id": 60,
+      "domain": "ua_asr",
+      "reference": "рух інгулець відео голу козака",
+      "selected": "рух інгулець відео відео голу козака",
+      "error_type": "insertion",
+      "perplexity_reference": 82927.8505712774,
+      "perplexity_selected": 69666.388956206
+    },
+    {
+      "sentence_id": 343,
+      "domain": "ua_asr",
+      "reference": "вчені знайшли диявольську орхідею",
+      "selected": "вчені знайшли знайшли диявольську орхідею",
+      "error_type": "insertion",
+      "perplexity_reference": 61320.577931159685,
+      "perplexity_selected": 50089.01690969353
+    },
+    {
+      "sentence_id": 264,
+      "domain": "ua_asr",
+      "reference": "в уельському місті конуї офіційно призначили нового блазня",
+      "selected": "в в уельському місті конуї офіційно призначили нового блазня",
+      "error_type": "insertion",
+      "perplexity_reference": 20898.49874330469,
+      "perplexity_selected": 11729.719265369538
+    },
+    {
+      "sentence_id": 312,
+      "domain": "ua_asr",
+      "reference": "ісламська держава прикривається дітьми щоб конвоювати заручників на страту",
+      "selected": "ісламська держава прикривається дітьми що б конвоювати заручників на сдрату",
+      "error_type": "other",
+      "perplexity_reference": 24561.864557836678,
+      "perplexity_selected": 15978.76062904785
+    }
+  ]
+}
